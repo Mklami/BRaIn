@@ -160,7 +160,10 @@ import json
 # ============================================================================
 # Model path: Use a GPTQ quantized model from HuggingFace
 # RECOMMENDED: Use HuggingFace model ID directly (more reliable with vLLM)
-MODEL_PATH = "src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ"
+# Use the local copy next to this script if it exists (it's gitignored, so it
+# may not be on every machine); otherwise load the same model from Hugging Face.
+_LOCAL_MODEL = Path(__file__).parent / "Mistral-7B-Instruct-v0.2-GPTQ"
+MODEL_PATH = str(_LOCAL_MODEL) if _LOCAL_MODEL.is_dir() else "TheBloke/Mistral-7B-Instruct-v0.2-GPTQ"
 # Alternative: Use local model (may have compatibility issues with some vLLM versions)
 # MODEL_PATH = str(Path(__file__).parent / "Mistral-7B-Instruct-v0.2-GPTQ")
 
