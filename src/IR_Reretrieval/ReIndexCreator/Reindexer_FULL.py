@@ -14,8 +14,6 @@ from IR import Searcher
 from IR_Reretrieval.Indexer.Indexer_RE import Indexer_RE
 from IR_Reretrieval.Searcher.Searcher_RE import Searcher_RE
 from Utils.IO import JSON_File_IO, CSV_File_IO
-from flair.embeddings import TransformerDocumentEmbeddings
-from flair.data import Sentence
 
 
 def load_dataframe(file_path):
