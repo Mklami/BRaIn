@@ -15,18 +15,18 @@ except ImportError as e:
     _PYNVML_IMPORT_ERROR = e
 
 
-def _resolve_visible_gpu_ids():
+def _resolve_visible_gpu_ids(explicit_gpu_ids=None):
     """
-    Parses CUDA_VISIBLE_DEVICES into the list of GPU identifiers this process is
-    actually restricted to (indices or UUID/MIG-UUID strings), or None if unset
-    (meaning no restriction - all GPUs on the machine are fair game).
+    Resolves the list of GPU identifiers to monitor (indices or UUID/MIG-UUID strings).
+    Priority:
+      1. explicit_gpu_ids passed to EnergyTracker (e.g., ["0"] when calling a local LLM server)
+      2. CUDA_VISIBLE_DEVICES environment variable
+      3. None (all GPUs on the machine)
+    """
+    if explicit_gpu_ids is not None:
+        ids = [str(x).strip() for x in explicit_gpu_ids if str(x).strip() != ""]
+        return ids if ids else None
 
-    This matters because NVML device enumeration is NOT scoped by
-    CUDA_VISIBLE_DEVICES - that env var only restricts what CUDA/PyTorch can
-    compute on. Without this, both our own NVML sampling and CodeCarbon's GPU
-    tracking silently measure every physical GPU on the box, including whatever
-    other users' jobs are running on GPUs this process never touches.
-    """
     raw = os.environ.get("CUDA_VISIBLE_DEVICES")
     if raw is None or raw.strip() == "":
         return None
@@ -39,11 +39,8 @@ class _NVMLSampler:
     Polls NVML directly (independent of CodeCarbon) to record per-GPU energy and
     peak power draw for a run. Uses the hardware energy counter
     (nvmlDeviceGetTotalEnergyConsumption) when the GPU supports it (Volta+), and
-    falls back to trapezoidal integration of sampled power draw otherwise.
-
-    Only samples the GPU(s) this process is actually restricted to via
-    CUDA_VISIBLE_DEVICES (see _resolve_visible_gpu_ids), not every GPU on the
-    machine - otherwise readings include other users' jobs on a shared node.
+    falls back to trapezoidal integration of sampled power draw if unavailable
+    or if a counter reset occurs.
     """
 
     def __init__(self, interval_sec=1.0, visible_gpu_ids=None):
@@ -85,7 +82,7 @@ class _NVMLSampler:
 
     @staticmethod
     def _resolve_indices(count, visible_gpu_ids):
-        """Maps CUDA_VISIBLE_DEVICES entries to physical NVML device indices."""
+        """Maps GPU IDs / CUDA_VISIBLE_DEVICES entries to physical NVML device indices."""
         if visible_gpu_ids is None:
             return list(range(count))
 
@@ -97,11 +94,10 @@ class _NVMLSampler:
                 if 0 <= idx < count:
                     resolved.append(idx)
                 else:
-                    print(f"[EnergyTracker] CUDA_VISIBLE_DEVICES index {idx} out of range "
+                    print(f"[EnergyTracker] GPU index {idx} out of range "
                           f"[0, {count}); ignoring.")
                 continue
 
-            # Not a plain index - treat as a GPU/MIG UUID (possibly truncated).
             if not uuid_by_index:
                 for i in range(count):
                     uuid = pynvml.nvmlDeviceGetUUID(pynvml.nvmlDeviceGetHandleByIndex(i))
@@ -111,10 +107,10 @@ class _NVMLSampler:
             if match is not None:
                 resolved.append(match)
             else:
-                print(f"[EnergyTracker] CUDA_VISIBLE_DEVICES entry '{entry}' did not match any GPU UUID; ignoring.")
+                print(f"[EnergyTracker] GPU entry '{entry}' did not match any GPU UUID; ignoring.")
 
         if not resolved:
-            print("[EnergyTracker] Could not resolve any GPU from CUDA_VISIBLE_DEVICES "
+            print("[EnergyTracker] Could not resolve any GPU from specified IDs "
                   f"({visible_gpu_ids}); falling back to monitoring all {count} GPU(s).")
             return list(range(count))
         return sorted(set(resolved))
@@ -197,29 +193,39 @@ class _NVMLSampler:
 
 class EnergyTracker:
     """
-    Context manager that records energy consumption for one pipeline stage:
-      - CodeCarbon: CPU/GPU/RAM energy (kWh) and estimated CO2eq, appended to
-        '<output_dir>/codecarbon_emissions.csv' (one row per run).
-      - Direct NVML sampling: per-GPU energy (Joules) and peak power draw,
-        recorded independently of CodeCarbon as a cross-check.
-
-    Both are summarized into one row per run in '<output_dir>/energy_summary.csv'.
-    If no NVIDIA GPU/driver is present (e.g. running on CPU-only or non-NVIDIA
-    hardware), GPU fields are recorded as unavailable rather than raising.
+    Context manager that records uniform CPU + GPU + RAM energy consumption for
+    one pipeline stage or bug run:
+      - CodeCarbon (machine mode, 1s polling): CPU, GPU, RAM, total energy (kWh),
+        and estimated CO2eq, appended to '<output_dir>/codecarbon_emissions.csv'.
+      - Direct NVML sampling: per-GPU energy (Joules / kWh) and peak power draw
+        as an independent hardware cross-check.
 
     Usage:
-        with EnergyTracker("a_Cache_initial_search_files", output_dir=".../Output/Energy_Logs"):
-            ... stage code ...
+        with EnergyTracker("BRaIn_Jsoup-50", output_dir=".../Energy_Logs", gpu_ids=["0"]):
+            ... run tool ...
     """
 
-    def __init__(self, stage_name, output_dir, nvml_interval_sec=1.0):
+    def __init__(
+        self,
+        stage_name,
+        output_dir,
+        nvml_interval_sec=1.0,
+        measure_power_secs=1,
+        tracking_mode="machine",
+        gpu_ids=None,
+    ):
         self.stage_name = stage_name
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.summary_csv = self.output_dir / "energy_summary.csv"
         self._codecarbon_tracker = None
-        self._visible_gpu_ids = _resolve_visible_gpu_ids()
-        self._nvml_sampler = _NVMLSampler(interval_sec=nvml_interval_sec, visible_gpu_ids=self._visible_gpu_ids)
+        self._measure_power_secs = measure_power_secs
+        self._tracking_mode = tracking_mode
+        self._visible_gpu_ids = _resolve_visible_gpu_ids(explicit_gpu_ids=gpu_ids)
+        self._nvml_sampler = _NVMLSampler(
+            interval_sec=nvml_interval_sec,
+            visible_gpu_ids=self._visible_gpu_ids,
+        )
         self._start_time = None
 
     def __enter__(self):
@@ -233,7 +239,8 @@ class EnergyTracker:
                 output_file="codecarbon_emissions.csv",
                 save_to_file=True,
                 log_level="error",
-                tracking_mode="process",
+                tracking_mode=self._tracking_mode,
+                measure_power_secs=self._measure_power_secs,
                 gpu_ids=self._visible_gpu_ids,
             )
             self._codecarbon_tracker.start()
@@ -247,34 +254,54 @@ class EnergyTracker:
         end_time = datetime.now()
         duration_sec = (end_time - self._start_time).total_seconds()
 
-        codecarbon_kwh = None
-        codecarbon_co2_kg = None
+        cc = {
+            "total_kwh": None,
+            "cpu_kwh": None,
+            "gpu_kwh": None,
+            "ram_kwh": None,
+            "co2_kg": None,
+            "emissions_rate": None,
+        }
         if self._codecarbon_tracker is not None:
             try:
                 self._codecarbon_tracker.stop()
-                emissions_data = self._codecarbon_tracker.final_emissions_data
-                codecarbon_kwh = emissions_data.energy_consumed
-                codecarbon_co2_kg = emissions_data.emissions
+                ed = self._codecarbon_tracker.final_emissions_data
+                cc["total_kwh"] = ed.energy_consumed
+                cc["cpu_kwh"] = ed.cpu_energy
+                cc["gpu_kwh"] = ed.gpu_energy
+                cc["ram_kwh"] = ed.ram_energy
+                cc["co2_kg"] = ed.emissions
+                cc["emissions_rate"] = ed.emissions_rate
             except Exception as e:
                 print(f"[EnergyTracker] CodeCarbon failed to stop cleanly ({e}).")
 
         nvml_result = self._nvml_sampler.stop()
         status = "error" if exc_type else "success"
-        self._write_summary_row(self._start_time, end_time, duration_sec,
-                                 codecarbon_kwh, codecarbon_co2_kg, nvml_result, status)
+        self._write_summary_row(
+            self._start_time, end_time, duration_sec, cc, nvml_result, status
+        )
 
-        gpu_summary = f"{nvml_result['total_energy_kwh']:.6f} kWh" if nvml_result["gpu_available"] else "N/A (no GPU)"
-        print(f"[EnergyTracker] Stage '{self.stage_name}' finished in {duration_sec:.1f}s "
-              f"[{status}]. CodeCarbon: "
-              f"{codecarbon_kwh if codecarbon_kwh is not None else 'N/A'} kWh, "
-              f"{codecarbon_co2_kg if codecarbon_co2_kg is not None else 'N/A'} kgCO2eq. "
-              f"NVML GPU energy: {gpu_summary}. Log: {self.summary_csv}")
+        # Sanity check: total CPU+GPU+RAM energy should not be less than NVML GPU energy alone
+        nvml_kwh = nvml_result.get("total_energy_kwh")
+        if cc["total_kwh"] is not None and nvml_kwh is not None and cc["total_kwh"] < nvml_kwh * 0.95:
+            print(
+                f"[EnergyTracker][WARNING] Stage '{self.stage_name}': "
+                f"CodeCarbon total ({cc['total_kwh']:.6f} kWh) < NVML GPU ({nvml_kwh:.6f} kWh). "
+                f"Check GPU ID alignment and polling interval."
+            )
+
+        gpu_summary = f"{nvml_kwh:.6f} kWh" if nvml_result["gpu_available"] else "N/A (no GPU)"
+        print(
+            f"[EnergyTracker] Stage '{self.stage_name}' finished in {duration_sec:.1f}s "
+            f"[{status}]. CodeCarbon total: {cc['total_kwh']} kWh "
+            f"(CPU={cc['cpu_kwh']}, GPU={cc['gpu_kwh']}, RAM={cc['ram_kwh']}), "
+            f"CO2={cc['co2_kg']} kg. NVML GPU: {gpu_summary}."
+        )
 
         # Never swallow the caller's exception.
         return False
 
-    def _write_summary_row(self, start_time, end_time, duration_sec,
-                            codecarbon_kwh, codecarbon_co2_kg, nvml_result, status):
+    def _write_summary_row(self, start_time, end_time, duration_sec, cc, nvml_result, status):
         per_gpu = nvml_result.get("per_gpu", [])
         row = {
             "stage": self.stage_name,
@@ -282,9 +309,15 @@ class EnergyTracker:
             "end_time": end_time.isoformat(),
             "duration_sec": round(duration_sec, 3),
             "status": status,
-            "cuda_visible_devices": "; ".join(self._visible_gpu_ids) if self._visible_gpu_ids else "unset (all GPUs)",
-            "codecarbon_energy_kwh": codecarbon_kwh,
-            "codecarbon_co2eq_kg": codecarbon_co2_kg,
+            "tracking_mode": self._tracking_mode,
+            "measure_power_secs": self._measure_power_secs,
+            "monitored_gpu_ids": "; ".join(self._visible_gpu_ids) if self._visible_gpu_ids else "unset (all GPUs)",
+            "codecarbon_cpu_energy_kwh": cc["cpu_kwh"],
+            "codecarbon_gpu_energy_kwh": cc["gpu_kwh"],
+            "codecarbon_ram_energy_kwh": cc["ram_kwh"],
+            "codecarbon_energy_kwh": cc["total_kwh"],
+            "codecarbon_co2eq_kg": cc["co2_kg"],
+            "codecarbon_emissions_rate": cc["emissions_rate"],
             "nvml_gpu_available": nvml_result.get("gpu_available", False),
             "nvml_gpu_names": "; ".join(g["name"] for g in per_gpu),
             "nvml_gpu_energy_joules": nvml_result.get("total_energy_joules"),
