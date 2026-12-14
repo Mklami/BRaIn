@@ -29,11 +29,17 @@ def save_Dict_to_JSON(dict, file_path, file_name, with_indent=False):
 
     file_path = os.path.join(file_path, file_name)
 
-    with open(file_path, 'w') as f:
+    # Write to a temp file, then atomically swap it in, so a job killed
+    # mid-write (e.g. SLURM time limit) never leaves a truncated JSON behind.
+    tmp_path = file_path + '.tmp'
+    with open(tmp_path, 'w') as f:
         if with_indent:
             json.dump(dict, f, indent=4)
         else:
             json.dump(dict, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp_path, file_path)
 
 
 def load_JSON_to_Dict(file_path):
