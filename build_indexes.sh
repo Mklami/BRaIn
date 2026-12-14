@@ -2,7 +2,8 @@
 #SBATCH --job-name=brain-index
 #SBATCH --partition=GPU_nvrtx4090
 #SBATCH --nodelist=gpu4
-#SBATCH --exclusive
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
 #SBATCH --time=12:00:00
 #SBATCH --output=slurm-%x-%j.out
 #SBATCH --error=slurm-%x-%j.out
