@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 defects4j/
 src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ/
+src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ
 # C extensions
 *.so
 

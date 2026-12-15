@@ -16,6 +16,8 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"          # the BRaIn folder you ran sbatch from
 source venv/bin/activate
 export PYTHONUNBUFFERED=1       # print progress to the log right away
+export HF_HUB_OFFLINE=1         # use only models already on disk; never contact
+export TRANSFORMERS_OFFLINE=1   # Hugging Face during the (energy-measured) run
 
 STATE_DIR="Output/.pipeline_state"
 mkdir -p "$STATE_DIR"
