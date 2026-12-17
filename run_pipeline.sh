@@ -41,6 +41,10 @@ ensure_elasticsearch () {
         done
         curl -s "$ES_URL" >/dev/null || { echo "Elasticsearch did not start; see ~/es_logs/"; exit 1; }
     fi
+    # Right after startup the indexes are still loading from disk (status red,
+    # no doc count). Wait until they're usable before checking them.
+    echo ">>> Waiting for indexes to load"
+    curl -s "$ES_URL/_cluster/health?wait_for_status=yellow&timeout=300s&pretty" | grep -E '"status"|timed_out' || true
     curl -s "$ES_URL/_cat/indices?v"
     # Stages a and c only SEARCH these indexes; they don't build them.
     for idx in defects4j defects4j_reretrieval; do
