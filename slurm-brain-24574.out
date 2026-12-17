@@ -1,0 +1,114 @@
+Job 24574 on gpu4, started Wed Dec 16 19:06:01 UTC 2026
+>>> Skipping a (already finished)
+>>> Skipping b (already finished)
+>>> Starting Elasticsearch
+warning: ignoring JAVA_HOME=/home/m.lami/jdk-11.0.21+9; using bundled JDK
+[2026-12-16T19:06:08,258][INFO ][o.e.n.Node               ] [gpu4] version[8.8.2], pid[4159908], build[tar/98e1271edf932a480e4262a471281f1ee295ce6b/2023-06-26T05:16:16.196344851Z], OS[Linux/6.8.0-147-generic/amd64], JVM[Oracle Corporation/OpenJDK 64-Bit Server VM/20.0.1/20.0.1+9-29]
+[2026-12-16T19:06:08,267][INFO ][o.e.n.Node               ] [gpu4] JVM home [/home/m.lami/elasticsearch-8.8.2/jdk], using bundled JDK [true]
+[2026-12-16T19:06:08,267][INFO ][o.e.n.Node               ] [gpu4] JVM arguments [-Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -Djava.security.manager=allow, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=SPI,COMPAT, --add-opens=java.base/java.io=org.elasticsearch.preallocate, -XX:+UseG1GC, -Djava.io.tmpdir=/tmp/elasticsearch-3440359926656067450, -XX:+HeapDumpOnOutOfMemoryError, -XX:+ExitOnOutOfMemoryError, -XX:HeapDumpPath=data, -XX:ErrorFile=logs/hs_err_pid%p.log, -Xlog:gc*,gc+age=trace,safepoint:file=logs/gc.log:utctime,level,pid,tags:filecount=32,filesize=64m, -Xms8g, -Xmx8g, -XX:MaxDirectMemorySize=4294967296, -XX:InitiatingHeapOccupancyPercent=30, -XX:G1ReservePercent=25, -Des.distribution.type=tar, --module-path=/home/m.lami/elasticsearch-8.8.2/lib, --add-modules=jdk.net, --add-modules=org.elasticsearch.preallocate, -Djdk.module.main=org.elasticsearch.server]
+[2026-12-16T19:06:11,452][WARN ][stderr                   ] [gpu4] SLF4J: No SLF4J providers were found.
+[2026-12-16T19:06:11,452][WARN ][stderr                   ] [gpu4] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-16T19:06:11,452][WARN ][stderr                   ] [gpu4] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-16T19:06:11,452][WARN ][stderr                   ] [gpu4] SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+[2026-12-16T19:06:11,453][WARN ][stderr                   ] [gpu4] SLF4J: Ignoring binding found at [jar:file:///home/m.lami/elasticsearch-8.8.2/modules/repository-azure/log4j-slf4j-impl-2.19.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+[2026-12-16T19:06:11,453][WARN ][stderr                   ] [gpu4] SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+[2026-12-16T19:06:12,817][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-url]
+[2026-12-16T19:06:12,818][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-core]
+[2026-12-16T19:06:12,818][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-redact]
+[2026-12-16T19:06:12,818][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [dlm]
+[2026-12-16T19:06:12,818][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-user-agent]
+[2026-12-16T19:06:12,818][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-async-search]
+[2026-12-16T19:06:12,818][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-monitoring]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-s3]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-analytics]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ent-search]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-autoscaling]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [lang-painless]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ml]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [lang-mustache]
+[2026-12-16T19:06:12,819][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [legacy-geo]
+[2026-12-16T19:06:12,821][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ql]
+[2026-12-16T19:06:12,822][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [rank-rrf]
+[2026-12-16T19:06:12,822][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [analysis-common]
+[2026-12-16T19:06:12,822][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [transport-netty4]
+[2026-12-16T19:06:12,822][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [aggregations]
+[2026-12-16T19:06:12,822][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-common]
+[2026-12-16T19:06:12,822][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [frozen-indices]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-identity-provider]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-text-structure]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-shutdown]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [snapshot-repo-test-kit]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ml-package-loader]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [kibana]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [constant-keyword]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-logstash]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-graph]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ccr]
+[2026-12-16T19:06:12,823][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [parent-join]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-enrich]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repositories-metering-api]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [transform]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-azure]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-gcs]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [spatial]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [mapper-extras]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [apm]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [mapper-version]
+[2026-12-16T19:06:12,824][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-aggregate-metric]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-rollup]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [percolator]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-stack]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [data-streams]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [reindex]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [rank-eval]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-security]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [blob-cache]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [searchable-snapshots]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [snapshot-based-recoveries]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-watcher]
+[2026-12-16T19:06:12,825][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [old-lucene-versions]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ilm]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-voting-only-node]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-deprecation]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-fleet]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-profiling]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-geoip]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-write-load-forecaster]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [search-business-rules]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [wildcard]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-attachment]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-sql]
+[2026-12-16T19:06:12,826][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [unsigned-long]
+[2026-12-16T19:06:12,827][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [runtime-fields-common]
+[2026-12-16T19:06:12,827][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-async]
+[2026-12-16T19:06:12,827][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [vector-tile]
+[2026-12-16T19:06:12,827][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [lang-expression]
+[2026-12-16T19:06:12,827][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-eql]
+[2026-12-16T19:06:13,959][WARN ][stderr                   ] [gpu4] Dec 16, 2026 7:06:13 PM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+[2026-12-16T19:06:13,991][INFO ][o.e.e.NodeEnvironment    ] [gpu4] using [1] data paths, mounts [[/home (192.168.9.200:/mnt/storage/leylak-homes)]], net usable_space [170.2tb], net total_space [193.8tb], types [nfs4]
+[2026-12-16T19:06:13,991][INFO ][o.e.e.NodeEnvironment    ] [gpu4] heap size [8gb], compressed ordinary object pointers [true]
+[2026-12-16T19:06:15,193][INFO ][o.e.n.Node               ] [gpu4] node name [gpu4], node ID [EKJKq5iYTa6-W0w5nnOEsA], cluster name [brain], roles [transform, data_hot, ml, data_frozen, ingest, data_cold, data, remote_cluster_client, master, data_warm, data_content]
+[2026-12-16T19:06:16,191][INFO ][o.e.x.m.p.l.CppLogMessageHandler] [gpu4] [controller/4159962] [Main.cc@123] controller (64 bit): Version 8.8.2 (Build 12b72d8b77ab68) Copyright (c) 2023 Elasticsearch BV
+[2026-12-16T19:06:16,314][INFO ][o.e.x.s.Security         ] [gpu4] Security is disabled
+[2026-12-16T19:06:16,498][INFO ][o.e.x.p.ProfilingPlugin  ] [gpu4] Profiling is enabled
+[2026-12-16T19:06:16,774][INFO ][o.e.t.n.NettyAllocator   ] [gpu4] creating NettyAllocator with the following configs: [name=elasticsearch_configured, chunk_size=1mb, suggested_max_allocation_size=1mb, factors={es.unsafe.use_netty_default_chunk_and_page_size=false, g1gc_enabled=true, g1gc_region_size=4mb}]
+[2026-12-16T19:06:16,784][INFO ][o.e.i.r.RecoverySettings ] [gpu4] using rate limit [40mb] with [default=40mb, read=0b, write=0b, max=0b]
+[2026-12-16T19:06:16,804][INFO ][o.e.d.DiscoveryModule    ] [gpu4] using discovery type [single-node] and seed hosts providers [settings]
+[2026-12-16T19:06:17,328][INFO ][o.e.n.Node               ] [gpu4] initialized
+[2026-12-16T19:06:17,328][INFO ][o.e.n.Node               ] [gpu4] starting ...
+[2026-12-16T19:06:17,425][INFO ][o.e.x.s.c.f.PersistentCache] [gpu4] persistent cache index loaded
+[2026-12-16T19:06:17,425][INFO ][o.e.x.d.l.DeprecationIndexingComponent] [gpu4] deprecation component started
+[2026-12-16T19:06:17,475][INFO ][o.e.t.TransportService   ] [gpu4] publish_address {192.168.9.104:9300}, bound_addresses {[::]:9300}
+[2026-12-16T19:06:18,965][WARN ][o.e.c.c.ClusterBootstrapService] [gpu4] this node is locked into cluster UUID [EldzIi7LR5ypkwwWlBGgvQ] but [cluster.initial_master_nodes] is set to [gpu4]; remove this setting to avoid possible data loss caused by subsequent cluster bootstrap attempts; for further information see https://www.elastic.co/guide/en/elasticsearch/reference/8.8/important-settings.html#initial_master_nodes
+[2026-12-16T19:06:19,088][INFO ][o.e.c.s.MasterService    ] [gpu4] elected-as-master ([1] nodes joined in term 6)[_FINISH_ELECTION_, {gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{R7cqmBsdRh2lfkPvtfhm9A}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2} completing election], term: 6, version: 50, delta: master node changed {previous [], current [{gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{R7cqmBsdRh2lfkPvtfhm9A}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}]}
+[2026-12-16T19:06:19,694][INFO ][o.e.c.s.ClusterApplierService] [gpu4] master node changed {previous [], current [{gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{R7cqmBsdRh2lfkPvtfhm9A}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}]}, term: 6, version: 50, reason: Publication{term=6, version=50}
+[2026-12-16T19:06:19,721][INFO ][o.e.c.f.AbstractFileWatchingService] [gpu4] starting file watcher ...
+[2026-12-16T19:06:19,724][INFO ][o.e.c.f.AbstractFileWatchingService] [gpu4] file settings service up and running [tid=84]
+[2026-12-16T19:06:19,726][INFO ][o.e.h.AbstractHttpServerTransport] [gpu4] publish_address {192.168.9.104:9200}, bound_addresses {[::]:9200}
+[2026-12-16T19:06:19,726][INFO ][o.e.c.c.NodeJoinExecutor ] [gpu4] node-join: [{gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{R7cqmBsdRh2lfkPvtfhm9A}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}] with reason [completing election]
+[2026-12-16T19:06:19,726][INFO ][o.e.n.Node               ] [gpu4] started {gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{R7cqmBsdRh2lfkPvtfhm9A}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}{xpack.installed=true, ml.allocated_processors_double=32.0, ml.max_jvm_size=8589934592, ml.allocated_processors=32, ml.machine_memory=134922092544}
+health status index                 uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+red    open   defects4j             gSgnHUYxQIKHQGovfoD5Pw   3   0                                                  
+red    open   defects4j_reretrieval 3phvj8zKSVaNQCTeluGrrQ   3   0                                                  
+ERROR: index 'defects4j' is missing or empty. Restore or build it first.
+>>> Stopping Elasticsearch

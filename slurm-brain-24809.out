@@ -1,0 +1,1215 @@
+Job 24809 on gpu4, started Thu Dec 17 06:44:33 UTC 2026
+>>> Skipping a (already finished)
+>>> Skipping b (already finished)
+>>> Starting Elasticsearch
+warning: ignoring JAVA_HOME=/home/m.lami/jdk-11.0.21+9; using bundled JDK
+[2026-12-17T06:44:35,887][INFO ][o.e.n.Node               ] [gpu4] version[8.8.2], pid[28001], build[tar/98e1271edf932a480e4262a471281f1ee295ce6b/2023-06-26T05:16:16.196344851Z], OS[Linux/6.8.0-147-generic/amd64], JVM[Oracle Corporation/OpenJDK 64-Bit Server VM/20.0.1/20.0.1+9-29]
+[2026-12-17T06:44:35,924][INFO ][o.e.n.Node               ] [gpu4] JVM home [/home/m.lami/elasticsearch-8.8.2/jdk], using bundled JDK [true]
+[2026-12-17T06:44:35,925][INFO ][o.e.n.Node               ] [gpu4] JVM arguments [-Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -Djava.security.manager=allow, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=SPI,COMPAT, --add-opens=java.base/java.io=org.elasticsearch.preallocate, -XX:+UseG1GC, -Djava.io.tmpdir=/tmp/elasticsearch-11448450050779989273, -XX:+HeapDumpOnOutOfMemoryError, -XX:+ExitOnOutOfMemoryError, -XX:HeapDumpPath=data, -XX:ErrorFile=logs/hs_err_pid%p.log, -Xlog:gc*,gc+age=trace,safepoint:file=logs/gc.log:utctime,level,pid,tags:filecount=32,filesize=64m, -Xms8g, -Xmx8g, -XX:MaxDirectMemorySize=4294967296, -XX:InitiatingHeapOccupancyPercent=30, -XX:G1ReservePercent=25, -Des.distribution.type=tar, --module-path=/home/m.lami/elasticsearch-8.8.2/lib, --add-modules=jdk.net, --add-modules=org.elasticsearch.preallocate, -Djdk.module.main=org.elasticsearch.server]
+[2026-12-17T06:44:36,908][WARN ][stderr                   ] [gpu4] SLF4J: No SLF4J providers were found.
+[2026-12-17T06:44:36,909][WARN ][stderr                   ] [gpu4] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-17T06:44:36,909][WARN ][stderr                   ] [gpu4] SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-17T06:44:36,910][WARN ][stderr                   ] [gpu4] SLF4J: Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+[2026-12-17T06:44:36,910][WARN ][stderr                   ] [gpu4] SLF4J: Ignoring binding found at [jar:file:///home/m.lami/elasticsearch-8.8.2/modules/repository-azure/log4j-slf4j-impl-2.19.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+[2026-12-17T06:44:36,910][WARN ][stderr                   ] [gpu4] SLF4J: See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+[2026-12-17T06:44:37,712][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-url]
+[2026-12-17T06:44:37,712][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-core]
+[2026-12-17T06:44:37,712][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-redact]
+[2026-12-17T06:44:37,712][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [dlm]
+[2026-12-17T06:44:37,712][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-user-agent]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-async-search]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-monitoring]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-s3]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-analytics]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ent-search]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-autoscaling]
+[2026-12-17T06:44:37,713][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [lang-painless]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ml]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [lang-mustache]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [legacy-geo]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ql]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [rank-rrf]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [analysis-common]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [transport-netty4]
+[2026-12-17T06:44:37,714][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [aggregations]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-common]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [frozen-indices]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-identity-provider]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-text-structure]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-shutdown]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [snapshot-repo-test-kit]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ml-package-loader]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [kibana]
+[2026-12-17T06:44:37,715][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [constant-keyword]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-logstash]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-graph]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ccr]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [parent-join]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-enrich]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repositories-metering-api]
+[2026-12-17T06:44:37,716][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [transform]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-azure]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [repository-gcs]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [spatial]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [mapper-extras]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [apm]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [mapper-version]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-aggregate-metric]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-rollup]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [percolator]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-stack]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [data-streams]
+[2026-12-17T06:44:37,717][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [reindex]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [rank-eval]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-security]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [blob-cache]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [searchable-snapshots]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [snapshot-based-recoveries]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-watcher]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [old-lucene-versions]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-ilm]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-voting-only-node]
+[2026-12-17T06:44:37,718][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-deprecation]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-fleet]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-profiling]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-geoip]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-write-load-forecaster]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [search-business-rules]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [wildcard]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [ingest-attachment]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-sql]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [unsigned-long]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [runtime-fields-common]
+[2026-12-17T06:44:37,719][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-async]
+[2026-12-17T06:44:37,720][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [vector-tile]
+[2026-12-17T06:44:37,720][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [lang-expression]
+[2026-12-17T06:44:37,720][INFO ][o.e.p.PluginsService     ] [gpu4] loaded module [x-pack-eql]
+[2026-12-17T06:44:38,881][WARN ][stderr                   ] [gpu4] Dec 17, 2026 6:44:38 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+[2026-12-17T06:44:38,887][INFO ][o.e.e.NodeEnvironment    ] [gpu4] using [1] data paths, mounts [[/home (192.168.9.200:/mnt/storage/leylak-homes)]], net usable_space [170.3tb], net total_space [193.8tb], types [nfs4]
+[2026-12-17T06:44:38,888][INFO ][o.e.e.NodeEnvironment    ] [gpu4] heap size [8gb], compressed ordinary object pointers [true]
+[2026-12-17T06:44:39,316][INFO ][o.e.n.Node               ] [gpu4] node name [gpu4], node ID [EKJKq5iYTa6-W0w5nnOEsA], cluster name [brain], roles [ingest, data_frozen, ml, data_hot, transform, data_content, data_warm, master, remote_cluster_client, data, data_cold]
+[2026-12-17T06:44:40,239][INFO ][o.e.x.m.p.l.CppLogMessageHandler] [gpu4] [controller/28055] [Main.cc@123] controller (64 bit): Version 8.8.2 (Build 12b72d8b77ab68) Copyright (c) 2023 Elasticsearch BV
+[2026-12-17T06:44:40,361][INFO ][o.e.x.s.Security         ] [gpu4] Security is disabled
+[2026-12-17T06:44:40,479][INFO ][o.e.x.p.ProfilingPlugin  ] [gpu4] Profiling is enabled
+[2026-12-17T06:44:40,750][INFO ][o.e.t.n.NettyAllocator   ] [gpu4] creating NettyAllocator with the following configs: [name=elasticsearch_configured, chunk_size=1mb, suggested_max_allocation_size=1mb, factors={es.unsafe.use_netty_default_chunk_and_page_size=false, g1gc_enabled=true, g1gc_region_size=4mb}]
+[2026-12-17T06:44:40,761][INFO ][o.e.i.r.RecoverySettings ] [gpu4] using rate limit [40mb] with [default=40mb, read=0b, write=0b, max=0b]
+[2026-12-17T06:44:40,781][INFO ][o.e.d.DiscoveryModule    ] [gpu4] using discovery type [single-node] and seed hosts providers [settings]
+[2026-12-17T06:44:41,317][INFO ][o.e.n.Node               ] [gpu4] initialized
+[2026-12-17T06:44:41,317][INFO ][o.e.n.Node               ] [gpu4] starting ...
+[2026-12-17T06:44:41,337][INFO ][o.e.x.s.c.f.PersistentCache] [gpu4] persistent cache index loaded
+[2026-12-17T06:44:41,338][INFO ][o.e.x.d.l.DeprecationIndexingComponent] [gpu4] deprecation component started
+[2026-12-17T06:44:41,377][INFO ][o.e.t.TransportService   ] [gpu4] publish_address {192.168.9.104:9300}, bound_addresses {[::]:9300}
+[2026-12-17T06:44:41,651][WARN ][o.e.c.c.ClusterBootstrapService] [gpu4] this node is locked into cluster UUID [EldzIi7LR5ypkwwWlBGgvQ] but [cluster.initial_master_nodes] is set to [gpu4]; remove this setting to avoid possible data loss caused by subsequent cluster bootstrap attempts; for further information see https://www.elastic.co/guide/en/elasticsearch/reference/8.8/important-settings.html#initial_master_nodes
+[2026-12-17T06:44:41,710][INFO ][o.e.c.s.MasterService    ] [gpu4] elected-as-master ([1] nodes joined in term 7)[_FINISH_ELECTION_, {gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{siBDiJscSj2PLICw7x6q0Q}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2} completing election], term: 7, version: 54, delta: master node changed {previous [], current [{gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{siBDiJscSj2PLICw7x6q0Q}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}]}
+[2026-12-17T06:44:41,829][INFO ][o.e.c.s.ClusterApplierService] [gpu4] master node changed {previous [], current [{gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{siBDiJscSj2PLICw7x6q0Q}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}]}, term: 7, version: 54, reason: Publication{term=7, version=54}
+[2026-12-17T06:44:41,855][INFO ][o.e.c.f.AbstractFileWatchingService] [gpu4] starting file watcher ...
+[2026-12-17T06:44:41,857][INFO ][o.e.c.f.AbstractFileWatchingService] [gpu4] file settings service up and running [tid=87]
+[2026-12-17T06:44:41,860][INFO ][o.e.c.c.NodeJoinExecutor ] [gpu4] node-join: [{gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{siBDiJscSj2PLICw7x6q0Q}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}] with reason [completing election]
+[2026-12-17T06:44:41,860][INFO ][o.e.h.AbstractHttpServerTransport] [gpu4] publish_address {192.168.9.104:9200}, bound_addresses {[::]:9200}
+[2026-12-17T06:44:41,860][INFO ][o.e.n.Node               ] [gpu4] started {gpu4}{EKJKq5iYTa6-W0w5nnOEsA}{siBDiJscSj2PLICw7x6q0Q}{gpu4}{192.168.9.104}{192.168.9.104:9300}{cdfhilmrstw}{8.8.2}{ml.max_jvm_size=8589934592, ml.allocated_processors_double=32.0, xpack.installed=true, ml.machine_memory=134922092544, ml.allocated_processors=32}
+>>> Waiting for indexes to load
+  "status" : "green",
+  "timed_out" : false,
+health status index                 uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+green  open   defects4j_reretrieval 3phvj8zKSVaNQCTeluGrrQ   3   0      38948            0    392.9mb        392.9mb
+green  open   defects4j             gSgnHUYxQIKHQGovfoD5Pw   3   0     269675            0      1.2gb          1.2gb
+>>> Index defects4j has 269675 documents
+>>> Index defects4j_reretrieval has 38948 documents
+>>> Starting c at Thu Dec 17 06:45:04 UTC 2026
+[codecarbon WARNING @ 06:45:41] Multiple instances of codecarbon are allowed to run at the same time.
+Error in getting source code for: source/org/jfree/data/xy/XYSeries.java
+Error in getting source code for: source/org/jfree/data/statistics/HistogramDataset.java
+Error in getting source code for: source/org/jfree/chart/renderer/xy/StackedXYAreaRenderer.java
+Error in getting source code for: source/org/jfree/data/category/DefaultIntervalCategoryDataset.java
+Error in getting source code for: source/org/jfree/data/xy/DefaultXYDataset.java
+Error in getting source code for: source/org/jfree/chart/plot/XYPlot.java
+Error in getting source code for: source/org/jfree/chart/renderer/xy/XYItemRenderer.java
+Error in getting source code for: source/org/jfree/chart/renderer/AbstractRenderer.java
+Error in getting source code for: source/org/jfree/chart/util/ObjectUtilities.java
+Error in getting source code for: source/org/jfree/chart/renderer/category/ScatterRenderer.java
+Error in getting source code for: source/org/jfree/chart/axis/PeriodAxis.java
+Error in getting source code for: src/java/org/apache/commons/cli/GnuParser.java
+Error in getting source code for: src/java/org/apache/commons/cli/TypeHandler.java
+Error in getting source code for: src/java/org/apache/commons/cli/Options.java
+Error in getting source code for: src/java/org/apache/commons/cli2/validation/FileValidator.java
+Error in getting source code for: src/java/org/apache/commons/cli/HelpFormatter.java
+Error in getting source code for: src/java/org/apache/commons/cli/HelpFormatter.java
+Error in getting source code for: src/java/org/apache/commons/cli/Parser.java
+Error in getting source code for: src/java/org/apache/commons/cli/Parser.java
+Error in getting source code for: src/java/org/apache/commons/cli/PosixParser.java
+Error in getting source code for: src/java/org/apache/commons/cli/PosixParser.java
+Error in getting source code for: src/java/org/apache/commons/cli/PosixParser.java
+Error in getting source code for: src/java/org/apache/commons/cli/Parser.java
+Error in getting source code for: src/java/org/apache/commons/cli/Parser.java
+Error in getting source code for: src/java/org/apache/commons/cli/Parser.java
+Error in getting source code for: src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+Error in getting source code for: src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+Error in getting source code for: src/java/org/apache/commons/cli2/builder/PatternBuilder.java
+Error in getting source code for: src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+Error in getting source code for: src/java/org/apache/commons/cli2/validation/FileValidator.java
+Error in getting source code for: src/java/org/apache/commons/cli2/validation/FileValidator.java
+Error in getting source code for: src/java/org/apache/commons/cli2/CommandLine.java
+Error in getting source code for: src/java/org/apache/commons/cli2/CommandLine.java
+Error in getting source code for: src/java/org/apache/commons/cli2/validation/DateValidator.java
+Error in getting source code for: src/java/org/apache/commons/cli/CommandLineParser.java
+Error in getting source code for: src/java/org/apache/commons/cli/GnuParser.java
+Error in getting source code for: src/java/org/apache/commons/cli2/option/GroupImpl.java
+Error in getting source code for: src/java/org/apache/commons/cli/CommandLineParser.java
+Error in getting source code for: src/main/java/org/apache/commons/cli/HelpFormatter.java
+Error in getting source code for: src/main/java/org/apache/commons/cli/HelpFormatter.java
+Error in getting source code for: src/main/java/org/apache/commons/cli/DefaultParser.java
+Error in getting source code for: src/main/java/org/apache/commons/cli/CommandLine.java
+Processing JSON Bugs:   0%|          | 0/836 [00:00<?, ?it/s]Processing JSON Bugs:   0%|          | 1/836 [00:00<07:59,  1.74it/s]Processing JSON Bugs:   0%|          | 3/836 [00:00<02:38,  5.26it/s]Processing JSON Bugs:   1%|          | 5/836 [00:00<01:42,  8.11it/s]Processing JSON Bugs:   1%|          | 7/836 [00:00<01:22, 10.00it/s]Processing JSON Bugs:   1%|          | 9/836 [00:01<01:13, 11.24it/s]Processing JSON Bugs:   1%|▏         | 11/836 [00:01<01:17, 10.67it/s]Processing JSON Bugs:   2%|▏         | 13/836 [00:01<01:13, 11.20it/s]Processing JSON Bugs:   2%|▏         | 18/836 [00:01<00:49, 16.37it/s]Processing JSON Bugs:   3%|▎         | 21/836 [00:01<00:45, 17.72it/s]Processing JSON Bugs:   3%|▎         | 24/836 [00:01<00:42, 19.26it/s]Processing JSON Bugs:   3%|▎         | 29/836 [00:02<00:42, 19.11it/s]Processing JSON Bugs:   4%|▍         | 32/836 [00:02<00:38, 20.82it/s]Processing JSON Bugs:   4%|▍         | 36/836 [00:02<00:32, 24.57it/s]Processing JSON Bugs:   6%|Error in getting source code for: src/com/google/javascript/jscomp/DefinitionsRemover.java
+Error in getting source code for: src/com/google/javascript/jscomp/OptimizeParameters.java
+Error in getting source code for: src/com/google/javascript/jscomp/RenameLabels.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypedScopeCreator.java
+Error in getting source code for: src/com/google/javascript/jscomp/TightenTypes.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeInference.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeInference.java
+Error in getting source code for: src/com/google/javascript/jscomp/RenameProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/FunctionInjector.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/deps/JsFileLineParser.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypedScopeCreator.java
+Error in getting source code for: src/com/google/javascript/jscomp/FunctionTypeBuilder.java
+Error in getting source code for: src/com/google/javascript/jscomp/SymbolTable.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineVariables.java
+Error in getting source code for: src/com/google/javascript/jscomp/ExpressionDecomposer.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/MustBeReachingVariableDef.java
+Error in getting source code for: src/com/google/javascript/jscomp/MustBeReachingVariableDef.java
+Error in getting source code for: src/com/google/javascript/jscomp/RemoveUnusedVars.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/SideEffectsAnalysis.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/jscomp/SymbolTable.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/SideEffectsAnalysis.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeSubstituteAlternateSyntax.java
+Error in getting source code for: src/com/google/javascript/jscomp/ExpressionDecomposer.java
+Error in getting source code for: src/com/google/javascript/jscomp/RemoveUnusedVars.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/RecordType.java
+Error in getting source code for: src/com/google/javascript/jscomp/FunctionInjector.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineSimpleMethods.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeFoldConstants.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeFoldConstants.java
+Error in getting source code for: src/com/google/javascript/jscomp/regex/RegExpTree.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/OptimizeParameters.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/PureFunctionIdentifier.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasStrings.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeInference.java
+Error in getting source code for: src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeSubstituteAlternateSyntax.java
+Error in getting source code for: src/com/google/javascript/jscomp/CodeGenerator.java
+Error in getting source code for: src/com/google/javascript/jscomp/RescopeGlobalSymbols.java
+Error in getting source code for: src/com/google/javascript/jscomp/parsing/IRFactory.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/JSTypeRegistry.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/SymbolTable.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/parsing/IRFactory.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/ReplaceCssNames.java
+Error in getting source code for: src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineObjectLiterals.java
+Error in getting source code for: src/com/google/javascript/jscomp/OptimizeArgumentsArray.java
+▌         | 46/836 [00:02<00:19, 39.80it/s]Processing JSON Bugs:   6%|▌         | 51/836 [00:02<00:26, 29.45it/s]Processing JSON Bugs:   7%|▋         | 55/836 [00:03<00:32, 23.73it/s]Processing JSON Bugs:   7%|▋         | 58/836 [00:03<00:33, 23.34it/s]Processing JSON Bugs:   7%|▋         | 61/836 [00:03<00:35, 21.99it/s]Processing JSON Bugs:   8%|▊         | 64/836 [00:03<00:38, 20.07it/s]Processing JSON Bugs:   8%|▊         | 67/836 [00:03<00:58, 13.24it/s]Processing JSON Bugs:   8%|▊         | 69/836 [00:04<01:21,  9.41it/s]Processing JSON Bugs:   9%|▊         | 72/836 [00:04<01:04, 11.80it/s]Processing JSON Bugs:   9%|▉         | 74/836 [00:04<01:10, 10.75it/s]Processing JSON Bugs:   9%|▉         | 77/836 [00:04<00:57, 13.14it/s]Processing JSON Bugs:  10%|▉         | 81/836 [00:05<00:50, 14.92it/s]Processing JSON Bugs:  10%|▉         | 83/836 [00:05<00:54, 13.85it/s]Processing JSON Bugs:  10%|█         | 85/836 [00:05<00:56, 13.37it/s]Processing JSON Bugs:  10%|�Error in getting source code for: src/com/google/javascript/jscomp/Normalize.java
+Error in getting source code for: src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+Error in getting source code for: src/com/google/javascript/jscomp/CrossModuleCodeMotion.java
+Error in getting source code for: src/com/google/javascript/jscomp/deps/JsFileLineParser.java
+Error in getting source code for: src/com/google/javascript/jscomp/CommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeInference.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeFoldConstants.java
+Error in getting source code for: src/com/google/javascript/jscomp/jsonml/Validator.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/SideEffectsAnalysis.java
+Error in getting source code for: src/com/google/javascript/jscomp/regex/RegExpTree.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/FlowSensitiveInlineVariables.java
+Error in getting source code for: src/com/google/javascript/jscomp/JsMessage.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/ExpressionDecomposer.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineObjectLiterals.java
+Error in getting source code for: src/com/google/javascript/jscomp/deps/JsFileLineParser.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/CodeGenerator.java
+Error in getting source code for: src/com/google/javascript/jscomp/regex/RegExpTree.java
+Error in getting source code for: src/com/google/javascript/jscomp/regex/RegExpTree.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/FunctionInjector.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineFunctions.java
+Error in getting source code for: src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/rhino/Context.java
+Error in getting source code for: src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/GlobalNamespace.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/debugging/sourcemap/Util.java
+Error in getting source code for: src/com/google/debugging/sourcemap/Util.java
+Error in getting source code for: src/com/google/javascript/jscomp/CodeGenerator.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/JSType.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameReferenceGraph.java
+Error in getting source code for: src/com/google/javascript/jscomp/MustBeReachingVariableDef.java
+�         | 87/836 [00:05<01:00, 12.39it/s]Processing JSON Bugs:  11%|█         | 89/836 [00:05<00:55, 13.41it/s]Processing JSON Bugs:  11%|█         | 92/836 [00:05<00:51, 14.40it/s]Processing JSON Bugs:  11%|█         | 94/836 [00:06<01:04, 11.47it/s]Processing JSON Bugs:  12%|█▏        | 98/836 [00:06<00:47, 15.62it/s]Processing JSON Bugs:  12%|█▏        | 100/836 [00:06<00:48, 15.32it/s]Processing JSON Bugs:  12%|█▏        | 102/836 [00:07<01:30,  8.12it/s]Processing JSON Bugs:  12%|█▏        | 104/836 [00:07<01:31,  8.03it/s]Processing JSON Bugs:  13%|█▎        | 108/836 [00:07<01:01, 11.88it/s]Processing JSON Bugs:  13%|█▎        | 110/836 [00:07<00:55, 13.02it/s]Processing JSON Bugs:  13%|█▎        | 112/836 [00:07<00:53, 13.43it/s]Processing JSON Bugs:  14%|█▎        | 114/836 [00:07<00:53, 13.55it/s]Processing JSON Bugs:  14%|█▍        | 118/836 [00:08<00:40, 17.80it/s]Processing JSON Bugs:  15%|█▍        | 122/836 [00:08<00:37, 19.19it/s]PrError in getting source code for: src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+Error in getting source code for: src/com/google/javascript/jscomp/JsMessageVisitor.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/CodeConsumer.java
+Error in getting source code for: src/com/google/javascript/rhino/TokenStream.java
+Error in getting source code for: src/com/google/javascript/jscomp/Normalize.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineFunctions.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeSubstituteAlternateSyntax.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineFunctions.java
+Error in getting source code for: src/com/google/javascript/jscomp/TightenTypes.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/JsMessage.java
+Error in getting source code for: src/com/google/javascript/rhino/Context.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeSubstituteAlternateSyntax.java
+Error in getting source code for: src/com/google/javascript/rhino/UintMap.java
+Error in getting source code for: src/com/google/javascript/rhino/UintMap.java
+Error in getting source code for: src/com/google/javascript/jscomp/GlobalNamespace.java
+Error in getting source code for: src/com/google/javascript/jscomp/RuntimeTypeCheck.java
+Error in getting source code for: src/com/google/javascript/rhino/DToA.java
+Error in getting source code for: src/com/google/javascript/jscomp/LinkedFlowScope.java
+Error in getting source code for: src/com/google/javascript/jscomp/OptimizeArgumentsArray.java
+Error in getting source code for: src/com/google/javascript/jscomp/DefaultPassConfig.java
+Error in getting source code for: src/com/google/javascript/jscomp/CodingConvention.java
+Error in getting source code for: src/com/google/javascript/jscomp/ClosureCodingConvention.java
+Error in getting source code for: src/com/google/javascript/rhino/Decompiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/rhino/Node.java
+Error in getting source code for: src/com/google/javascript/jscomp/AngularPass.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/JSType.java
+Error in getting source code for: src/com/google/javascript/jscomp/regex/CharRanges.java
+Error in getting source code for: src/com/google/javascript/jscomp/FunctionTypeBuilder.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypedScopeCreator.java
+Error in getting source code for: src/com/google/javascript/jscomp/TransformAMDToCJSModule.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypedScopeCreator.java
+Error in getting source code for: src/com/google/javascript/jscomp/VarCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/AnalyzePrototypeProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+Error in getting source code for: src/com/google/javascript/jscomp/MustBeReachingVariableDef.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+ocessing JSON Bugs:  15%|█▍        | 125/836 [00:08<00:45, 15.53it/s]Processing JSON Bugs:  15%|█▌        | 129/836 [00:08<00:38, 18.59it/s]Processing JSON Bugs:  16%|█▌        | 132/836 [00:08<00:38, 18.19it/s]Processing JSON Bugs:  16%|█▌        | 134/836 [00:08<00:39, 17.98it/s]Processing JSON Bugs:  17%|█▋        | 138/836 [00:09<00:32, 21.70it/s]Processing JSON Bugs:  17%|█▋        | 142/836 [00:09<00:27, 24.92it/s]Processing JSON Bugs:  17%|█▋        | 146/836 [00:09<00:30, 22.27it/s]Processing JSON Bugs:  18%|█▊        | 149/836 [00:09<00:30, 22.83it/s]Processing JSON Bugs:  18%|█▊        | 152/836 [00:09<00:35, 19.47it/s]Processing JSON Bugs:  19%|█▊        | 155/836 [00:09<00:39, 17.12it/s]Processing JSON Bugs:  19%|█▉        | 157/836 [00:10<00:45, 14.77it/s]Processing JSON Bugs:  19%|█▉        | 159/836 [00:10<00:45, 15.04it/s]Processing JSON Bugs:  19%|█▉        | 161/836 [00:10<00:48, 13.78it/s]Processing JSON Bugs:  20%|█▉     Error in getting source code for: src/com/google/javascript/jscomp/Normalize.java
+Error in getting source code for: src/com/google/javascript/jscomp/OptimizeParameters.java
+Error in getting source code for: src/com/google/javascript/jscomp/StripCode.java
+Error in getting source code for: src/com/google/javascript/jscomp/PureFunctionIdentifier.java
+Error in getting source code for: src/com/google/javascript/jscomp/PureFunctionIdentifier.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/FunctionType.java
+Error in getting source code for: src/com/google/javascript/jscomp/MustBeReachingVariableDef.java
+Error in getting source code for: src/com/google/javascript/jscomp/JsMessage.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeInference.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeSubstituteAlternateSyntax.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/ScopedAliases.java
+Error in getting source code for: src/com/google/javascript/jscomp/ControlFlowAnalysis.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineFunctions.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineFunctions.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/FunctionType.java
+Error in getting source code for: src/com/google/javascript/rhino/TokenStream.java
+Error in getting source code for: src/com/google/javascript/rhino/TokenStream.java
+Error in getting source code for: src/com/google/javascript/jscomp/JSModule.java
+Error in getting source code for: src/com/google/javascript/jscomp/Tracer.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/CommandLineRunner.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/Compiler.java
+Error in getting source code for: src/com/google/javascript/jscomp/GlobalNamespace.java
+Error in getting source code for: src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/jscomp/LinkedFlowScope.java
+Error in getting source code for: src/com/google/javascript/jscomp/OptimizeArgumentsArray.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/rhino/jstype/JSType.java
+Error in getting source code for: src/com/google/javascript/jscomp/DisambiguateProperties.java
+Error in getting source code for: src/com/google/javascript/rhino/Context.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/AmbiguateProperties.java
+Error in getting source code for: src/com/google/javascript/rhino/ScriptRuntime.java
+Error in getting source code for: src/com/google/javascript/jscomp/NodeUtil.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypedScopeCreator.java
+Error in getting source code for: src/com/google/javascript/jscomp/ComposeWarningsGuard.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/SpecializeModule.java
+Error in getting source code for: src/com/google/javascript/rhino/Node.java
+Error in getting source code for: src/com/google/javascript/jscomp/CompilerOptions.java
+Error in getting source code for: src/com/google/javascript/jscomp/PureFunctionIdentifier.java
+Error in getting source code for: src/com/google/javascript/jscomp/FunctionTypeBuilder.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeValidator.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeCheck.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/InlineVariables.java
+Error in getting source code for: src/com/google/javascript/jscomp/Tracer.java
+   | 164/836 [00:10<00:41, 16.32it/s]Processing JSON Bugs:  20%|█▉        | 166/836 [00:10<00:40, 16.42it/s]Processing JSON Bugs:  20%|██        | 169/836 [00:10<00:35, 18.58it/s]Processing JSON Bugs:  21%|██        | 173/836 [00:10<00:28, 23.13it/s]Processing JSON Bugs:  21%|██        | 176/836 [00:11<00:31, 20.83it/s]Processing JSON Bugs:  22%|██▏       | 182/836 [00:11<00:22, 28.84it/s]Processing JSON Bugs:  22%|██▏       | 186/836 [00:11<00:24, 26.13it/s]Processing JSON Bugs:  23%|██▎       | 192/836 [00:11<00:19, 33.32it/s]Processing JSON Bugs:  23%|██▎       | 196/836 [00:11<00:22, 28.68it/s]Processing JSON Bugs:  24%|██▍       | 200/836 [00:11<00:26, 23.89it/s]Processing JSON Bugs:  25%|██▍       | 205/836 [00:12<00:22, 27.50it/s]Processing JSON Bugs:  25%|██▌       | 209/836 [00:12<00:29, 21.16it/s]Processing JSON Bugs:  25%|██▌       | 213/836 [00:12<00:29, 20.85it/s]Processing JSON Bugs:  26%|██▌       | 216/836 [00:1Error in getting source code for: src/com/google/javascript/jscomp/TightenTypes.java
+Error in getting source code for: src/com/google/javascript/jscomp/UnreachableCodeElimination.java
+Error in getting source code for: src/com/google/javascript/jscomp/NameAnalyzer.java
+Error in getting source code for: src/com/google/javascript/jscomp/AliasExternals.java
+Error in getting source code for: src/com/google/javascript/jscomp/FlowSensitiveInlineVariables.java
+Error in getting source code for: src/com/google/javascript/jscomp/TypeInference.java
+Error in getting source code for: src/com/google/javascript/jscomp/PeepholeMinimizeConditions.java
+Error in getting source code for: src/com/google/javascript/jscomp/CollapseProperties.java
+Error in getting source code for: src/com/google/javascript/jscomp/ProcessDefines.java
+Error in getting source code for: src/java/org/apache/commons/codec/binary/Base64.java
+Error in getting source code for: src/java/org/apache/commons/codec/Encoder.java
+Error in getting source code for: src/java/org/apache/commons/codec/BinaryEncoder.java
+Error in getting source code for: src/java/org/apache/commons/codec/binary/Base64.java
+Error in getting source code for: src/main/java/org/apache/commons/codec/binary/BaseNCodec.java
+Error in getting source code for: src/main/java/org/apache/commons/codec/language/Nysiis.java
+Error in getting source code for: src/main/java/org/apache/commons/codec/language/DoubleMetaphone.java
+Error in getting source code for: src/main/java/org/apache/commons/codec/language/DoubleMetaphone.java
+Error in getting source code for: src/main/java/org/apache/commons/codec/binary/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/collections4/ListUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/collections4/MapUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/collections4/set/CompositeSet.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarBuffer.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/pack200/Pack200CompressorInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/X7875_NewUnix.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveSummary.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipUtil.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/arj/ArjArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ParallelScatterZipCreator.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/AsiExtraField.java
+2<00:34, 17.99it/s]Processing JSON Bugs:  26%|██▋       | 220/836 [00:12<00:29, 20.78it/s]Processing JSON Bugs:  27%|██▋       | 224/836 [00:13<00:46, 13.18it/s]Processing JSON Bugs:  28%|██▊       | 232/836 [00:13<00:29, 20.30it/s]Processing JSON Bugs:  28%|██▊       | 236/836 [00:13<00:26, 22.90it/s]Processing JSON Bugs:  30%|███       | 251/836 [00:13<00:13, 44.39it/s]Processing JSON Bugs:  32%|███▏      | 264/836 [00:13<00:09, 59.90it/s]Processing JSON Bugs:  33%|███▎      | 273/836 [00:14<00:13, 40.82it/s]Processing JSON Bugs:  33%|███▎      | 280/836 [00:14<00:15, 35.44it/s]Processing JSON Bugs:  34%|███▍      | 286/836 [00:14<00:16, 34.31it/s]Processing JSON Bugs:  35%|███▍      | 291/836 [00:14<00:14, 36.46it/s]Processing JSON Bugs:  35%|███▌      | 296/836 [00:15<00:16, 33.12it/s]Processing JSON Bugs:  36%|███▌      | 301/836 [00:15<00:26, 20.46it/s]Processing JSON Bugs:  36%|███▋      | 305/836Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveInputStream.java
+Error in getting source code for: src/main/java/org/apache/commons/csv/CSVPrinter.java
+Error in getting source code for: src/main/java/org/apache/commons/csv/CSVRecord.java
+Error in getting source code for: src/main/java/org/apache/commons/csv/CSVFormat.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/bind/ObjectTypeAdapter.java
+Error in getting source code for: gson/src/main/java/com/google/gson/stream/JsonReader.java
+Error in getting source code for: gson/src/main/java/com/google/gson/GsonBuilder.java
+Error in getting source code for: gson/src/main/java/com/google/gson/stream/JsonReader.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java
+Error in getting source code for: gson/src/main/java/com/google/gson/stream/JsonReader.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/bind/JsonTreeReader.java
+Error in getting source code for: gson/src/main/java/com/google/gson/stream/JsonWriter.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/$Gson$Types.java
+Error in getting source code for: gson/src/main/java/com/google/gson/ExclusionStrategy.java
+Error in getting source code for: gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/SerializableString.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/sym/BytesToNameCanonicalizer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/JsonFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/io/NumberInput.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8JsonGenerator.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/JsonPointer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/type/ResolvedType.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8JsonGenerator.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/filter/TokenFilter.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/io/JsonStringEncoder.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/base/ParserMinimalBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/base/ParserBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/base/ParserBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/async/NonBlockingJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/io/NumberInput.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/io/UTF8Writer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/UTF8JsonGenerator.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/core/json/ByteSourceJsonBootstrapper.java
+ [00:15<00:24, 21.36it/s]Processing JSON Bugs:  37%|███▋      | 311/836 [00:15<00:20, 26.03it/s]Processing JSON Bugs:  38%|███▊      | 315/836 [00:16<00:18, 28.31it/s]Processing JSON Bugs:  38%|███▊      | 320/836 [00:16<00:15, 32.45it/s]Processing JSON Bugs:  39%|███▉      | 328/836 [00:16<00:12, 41.24it/s]Processing JSON Bugs:  40%|███▉      | 333/836 [00:16<00:11, 42.58it/s]Processing JSON Bugs:  41%|████      | 340/836 [00:16<00:10, 48.15it/s]Processing JSON Bugs:  41%|████▏     | 346/836 [00:16<00:12, 40.44it/s]Processing JSON Bugs:  42%|████▏     | 351/836 [00:16<00:11, 41.42it/s]Processing JSON Bugs:  43%|████▎     | 356/836 [00:16<00:11, 41.38it/s]Processing JSON Bugs:  43%|████▎     | 361/836 [00:17<00:12, 38.38it/s]Processing JSON Bugs:  44%|████▍     | 366/836 [00:17<00:15, 31.33it/s]Processing JSON Bugs:  44%|████▍     | 370/836 [00:17<00:15, 30.57it/s]Processing JSON Bugs:  45%Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/StringCollectionDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/UntypedObjectDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/JsonNode.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/StdDateFormat.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectReader.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/UntypedObjectDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/module/SimpleModule.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/SerializerProvider.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectReader.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/DefaultSerializerProvider.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/jsontype/impl/AsArrayTypeDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/DeserializerCache.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/FromStringDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/DefaultSerializerProvider.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectWriter.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/ClassUtil.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/SettableBeanProperty.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/JavaType.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/CollectionDeserializer.java
+|████▍     | 374/836 [00:17<00:21, 21.67it/s]Processing JSON Bugs:  45%|████▌     | 377/836 [00:17<00:21, 21.82it/s]Processing JSON Bugs:  46%|████▌     | 381/836 [00:18<00:19, 23.25it/s]Processing JSON Bugs:  46%|████▌     | 384/836 [00:18<00:21, 20.98it/s]Processing JSON Bugs:  47%|████▋     | 389/836 [00:18<00:17, 26.16it/s]Processing JSON Bugs:  47%|████▋     | 392/836 [00:18<00:18, 24.02it/s]Processing JSON Bugs:  47%|████▋     | 396/836 [00:18<00:16, 26.54it/s]Processing JSON Bugs:  48%|████▊     | 400/836 [00:18<00:15, 27.81it/s]Processing JSON Bugs:  48%|████▊     | 403/836 [00:18<00:18, 22.83it/s]Processing JSON Bugs:  49%|████▊     | 406/836 [00:19<00:19, 22.18it/s]Processing JSON Bugs:  49%|████▉     | 410/836 [00:19<00:17, 24.35it/s]Processing JSON Bugs:  49%|████▉     | 413/836 [00:19<00:24, 17.13it/s]Processing JSON Bugs:  50%|████▉     | 417/836 [00:19<00Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/SettableBeanProperty.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/impl/ExternalTypeHandler.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/impl/MapEntrySerializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/CollectionDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertyBuilder.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/SerializerProvider.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/ValueInstantiator.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/JsonNode.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/ClassUtil.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/impl/BeanPropertyMap.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/impl/BeanAsArrayDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/Module.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/BasicBeanDescription.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/MapDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BuilderBasedDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedClass.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedClass.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectReader.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/JsonNode.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BuilderBasedDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/std/FromStringDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/TokenBuffer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/std/DateTimeSerializerBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ObjectWriter.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/cfg/MapperConfigBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/cfg/MapperConfigBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/SerializerProvider.java
+:21, 19.82it/s]Processing JSON Bugs:  50%|█████     | 420/836 [00:19<00:19, 20.94it/s]Processing JSON Bugs:  51%|█████     | 423/836 [00:19<00:21, 19.52it/s]Processing JSON Bugs:  51%|█████     | 427/836 [00:20<00:19, 20.65it/s]Processing JSON Bugs:  52%|█████▏    | 431/836 [00:20<00:16, 24.08it/s]Processing JSON Bugs:  52%|█████▏    | 434/836 [00:20<00:19, 21.05it/s]Processing JSON Bugs:  52%|█████▏    | 438/836 [00:20<00:16, 24.56it/s]Processing JSON Bugs:  53%|█████▎    | 441/836 [00:20<00:19, 19.76it/s]Processing JSON Bugs:  53%|█████▎    | 444/836 [00:20<00:18, 20.68it/s]Processing JSON Bugs:  54%|█████▎    | 449/836 [00:21<00:16, 23.28it/s]Processing JSON Bugs:  54%|█████▍    | 452/836 [00:21<00:16, 23.66it/s]Processing JSON Bugs:  55%|█████▍    | 456/836 [00:21<00:17, 21.52it/s]Processing JSON Bugs:  55%|█████▍    | 459/836 [00:21<00:17, 21.26it/s]ProcesError in getting source code for: src/main/java/com/fasterxml/jackson/databind/SerializerProvider.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/impl/BeanAsArrayDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/SerializerProvider.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/std/BeanSerializerBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/impl/BeanAsArrayDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/Module.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/ISO8601Utils.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/util/ClassUtil.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/ser/std/BeanSerializerBase.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/Module.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/deser/impl/BeanAsArrayDeserializer.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/com/fasterxml/jackson/databind/DeserializationContext.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Parser.java
+Error in getting source code for: src/main/java/org/jsoup/Jsoup.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Tag.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/TextNode.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/helper/HttpConnection.java
+Error in getting source code for: src/main/java/org/jsoup/helper/HttpConnection.java
+Error in getting source code for: src/main/java/org/jsoup/select/QueryParser.java
+Error in getting source code for: src/main/java/org/jsoup/safety/Whitelist.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Tokeniser.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Tag.java
+Error in getting source code for: src/main/java/org/jsoup/Connection.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Token.java
+Error in getting source code for: src/main/java/org/jsoup/helper/DataUtil.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/TextNode.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/TextNode.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Entities.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/safety/Whitelist.java
+Error in getting source code for: src/main/java/org/jsoup/parser/TokeniserState.java
+Error in getting source code for: src/main/java/org/jsoup/parser/TokeniserState.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+sing JSON Bugs:  55%|█████▌    | 462/836 [00:21<00:26, 14.38it/s]Processing JSON Bugs:  56%|█████▌    | 466/836 [00:22<00:20, 18.09it/s]Processing JSON Bugs:  56%|█████▌    | 469/836 [00:22<00:20, 18.15it/s]Processing JSON Bugs:  56%|█████▋    | 472/836 [00:22<00:20, 17.86it/s]Processing JSON Bugs:  57%|█████▋    | 475/836 [00:22<00:18, 19.15it/s]Processing JSON Bugs:  57%|█████▋    | 478/836 [00:22<00:17, 20.76it/s]Processing JSON Bugs:  58%|█████▊    | 482/836 [00:22<00:14, 24.91it/s]Processing JSON Bugs:  58%|█████▊    | 485/836 [00:22<00:15, 22.44it/s]Processing JSON Bugs:  59%|█████▉    | 494/836 [00:23<00:09, 37.39it/s]Processing JSON Bugs:  60%|██████    | 504/836 [00:23<00:06, 51.96it/s]Processing JSON Bugs:  61%|██████    | 512/836 [00:23<00:05, 57.73it/s]Processing JSON Bugs:  62%|██████▏   | 520/836 [00:23<00:05, 61.08it/s]Processing JSON BugsError in getting source code for: src/main/java/org/jsoup/parser/HtmlTreeBuilder.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Node.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Document.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Attributes.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Token.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/helper/W3CDom.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Node.java
+Error in getting source code for: src/main/java/org/jsoup/select/Elements.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Attribute.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Tag.java
+Error in getting source code for: src/main/java/org/jsoup/safety/Whitelist.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Node.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Node.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Attribute.java
+Error in getting source code for: src/main/java/org/jsoup/helper/W3CDom.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Token.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Parser.java
+Error in getting source code for: src/main/java/org/jsoup/safety/Whitelist.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Node.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Node.java
+Error in getting source code for: src/main/java/org/jsoup/parser/HtmlTreeBuilder.java
+Error in getting source code for: src/main/java/org/jsoup/helper/StringUtil.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Element.java
+Error in getting source code for: src/main/java/org/jsoup/nodes/Document.java
+Error in getting source code for: src/main/java/org/jsoup/select/QueryParser.java
+Error in getting source code for: src/main/java/org/jsoup/select/QueryParser.java
+Error in getting source code for: src/main/java/org/jsoup/safety/Whitelist.java
+Error in getting source code for: src/main/java/org/jsoup/parser/Tokeniser.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/beans/CollectionPointer.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/beans/NullElementPointer.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMNodePointer.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/compiler/CoreFunction.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/NodePointer.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/parser/XPathParser.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/util/BasicTypeConverter.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMNodePointer.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/parser/XPathParser.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/parser/XPathParser.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/JXPathContext.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/JXPathContext.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/parser/ParseException.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/NodePointer.java
+Error in getting source code for: src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMNodeIterator.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/Conversion.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/reflect/MethodUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/ExtendedMessageFormat.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/mutable/MutableLong.java
+:  63%|██████▎   | 529/836 [00:23<00:04, 68.35it/s]Processing JSON Bugs:  64%|██████▍   | 537/836 [00:23<00:04, 64.64it/s]Processing JSON Bugs:  65%|██████▌   | 544/836 [00:23<00:05, 56.18it/s]Processing JSON Bugs:  66%|██████▌   | 552/836 [00:23<00:04, 60.93it/s]Processing JSON Bugs:  67%|██████▋   | 559/836 [00:24<00:07, 38.77it/s]Processing JSON Bugs:  68%|██████▊   | 565/836 [00:24<00:06, 41.79it/s]Processing JSON Bugs:  68%|██████▊   | 571/836 [00:24<00:06, 43.58it/s]Processing JSON Bugs:  69%|██████▉   | 579/836 [00:24<00:05, 50.65it/s]Processing JSON Bugs:  70%|███████   | 586/836 [00:24<00:06, 40.41it/s]Processing JSON Bugs:  71%|███████   | 591/836 [00:25<00:06, 36.17it/s]Processing JSON Bugs:  71%|███████▏  | 597/836 [00:25<00:05, 40.62it/s]Processing JSON Bugs:  72%|███████▏  | 602/836 [00:25<00:05, 40.52it/s]ProcessiError in getting source code for: src/main/java/org/apache/commons/lang3/text/ExtendedMessageFormat.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/LocaleUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/translate/UnicodeUnescaper.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/time/FastDatePrinter.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/math/NumberUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/reflect/FieldUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/StrBuilder.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/ObjectUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/reflect/MemberUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/RandomStringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/RandomStringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/ClassUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/ArrayUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/builder/EqualsBuilder.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/ArrayUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/StrMatcher.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/ClassUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/translate/UnicodeEscaper.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/translate/LookupTranslator.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/time/DateUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/StrSubstitutor.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/math/NumberUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/text/translate/UnicodeEscaper.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/exception/ExceptionUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/StringUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/BooleanUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/reflect/MemberUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/ClassUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/time/FastDateFormat.java
+Error in getting source code for: src/main/java/org/apache/commons/lang3/time/FastDateFormat.java
+Error in getting source code for: src/java/org/apache/commons/lang3/text/StrBuilder.java
+Error in getting source code for: src/java/org/apache/commons/lang3/builder/ToStringStyle.java
+Error in getting source code for: src/java/org/apache/commons/lang3/time/DateUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang3/builder/ToStringStyle.java
+Error in getting source code for: src/java/org/apache/commons/lang/ClassUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/ClassUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/StringUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/Entities.java
+Error in getting source code for: src/java/org/apache/commons/lang/text/ExtendedMessageFormat.java
+Error in getting source code for: src/java/org/apache/commons/lang/StringUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/enums/Enum.java
+Error in getting source code for: src/java/org/apache/commons/lang/text/ExtendedMessageFormat.java
+ng JSON Bugs:  73%|███████▎  | 607/836 [00:25<00:05, 40.77it/s]Processing JSON Bugs:  73%|███████▎  | 612/836 [00:26<00:14, 15.02it/s]Processing JSON Bugs:  74%|███████▎  | 616/836 [00:26<00:14, 15.35it/s]Processing JSON Bugs:  74%|███████▍  | 619/836 [00:26<00:13, 15.91it/s]Processing JSON Bugs:  74%|███████▍  | 622/836 [00:26<00:14, 14.52it/s]Processing JSON Bugs:  75%|███████▍  | 626/836 [00:27<00:11, 17.68it/s]Processing JSON Bugs:  75%|███████▌  | 629/836 [00:27<00:12, 16.16it/s]Processing JSON Bugs:  76%|███████▌  | 632/836 [00:27<00:11, 17.87it/s]Processing JSON Bugs:  76%|███████▌  | 635/836 [00:27<00:12, 15.59it/s]Processing JSON Bugs:  77%|███████▋  | 640/836 [00:27<00:10, 18.74it/s]Processing JSON Bugs:  77%|███████▋  | 643/836 [00:27<00:09, 20.32it/s]Processing JSON Bugs:  77%|███████▋  | 646/836 [Error in getting source code for: src/java/org/apache/commons/lang/StringEscapeUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/math/Fraction.java
+Error in getting source code for: src/java/org/apache/commons/lang/text/StrSubstitutor.java
+Error in getting source code for: src/java/org/apache/commons/lang/StringUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/SystemUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/LocaleUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/StringUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/StringUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/NumberUtils.java
+Error in getting source code for: src/java/org/apache/commons/lang/math/DoubleRange.java
+Error in getting source code for: src/java/org/apache/commons/lang/text/StrTokenizer.java
+Error in getting source code for: src/java/org/apache/commons/lang/text/StrTokenizer.java
+Error in getting source code for: src/java/org/apache/commons/lang/oldenum/Enum.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/util/CombinatoricsUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/SubLine.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/function/Logit.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/stat/descriptive/moment/GeometricMean.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/util/FastMathCalc.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/fraction/Fraction.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optimization/general/AbstractLeastSquaresOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/ode/MultistepIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/linear/SymmLQ.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/PolyhedronsSet.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/ode/events/EventState.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/dfp/DfpMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/dfp/Dfp.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/differentiation/FiniteDifferencesDifferentiator.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/BOBYQAOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/AbstractLeastSquaresOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/linear/Array2DRowFieldMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/AbstractLeastSquaresOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/linear/RealMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/function/Sigmoid.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/differentiation/DSCompiler.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/differentiation/DSCompiler.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/function/Logistic.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/linear/SingularValueDecomposition.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/geometry/partitioning/utilities/OrderedTuple.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/util/FastMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optimization/direct/MultivariateFunctionPenaltyAdapter.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/GammaDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/GammaDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/NormalDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/NormalDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/TriangularDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/PoissonDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/PoissonDistribution.java
+00:28<00:09, 20.44it/s]Processing JSON Bugs:  78%|███████▊  | 650/836 [00:28<00:08, 22.94it/s]Processing JSON Bugs:  78%|███████▊  | 653/836 [00:28<00:08, 21.60it/s]Processing JSON Bugs:  78%|███████▊  | 656/836 [00:28<00:12, 14.62it/s]Processing JSON Bugs:  79%|███████▉  | 661/836 [00:28<00:08, 20.03it/s]Processing JSON Bugs:  79%|███████▉  | 664/836 [00:28<00:08, 20.72it/s]Processing JSON Bugs:  80%|███████▉  | 668/836 [00:29<00:07, 22.13it/s]Processing JSON Bugs:  80%|████████  | 671/836 [00:29<00:09, 16.73it/s]Processing JSON Bugs:  81%|████████  | 674/836 [00:29<00:08, 18.73it/s]Processing JSON Bugs:  81%|████████  | 679/836 [00:29<00:07, 21.75it/s]Processing JSON Bugs:  82%|████████▏ | 682/836 [00:30<00:09, 16.58it/s]Processing JSON Bugs:  82%|████████▏ | 685/836 [00:30<00:08, 17.35it/s]Processing JSON Bugs:  82%|�Error in getting source code for: src/main/java/org/apache/commons/math3/dfp/Dfp.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optimization/direct/BOBYQAOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optimization/direct/CMAESOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/analysis/interpolation/LoessInterpolator.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/optimization/direct/CMAESOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/fraction/BigFraction.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/fraction/BigFraction.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/stat/regression/OLSMultipleLinearRegression.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/stat/regression/SimpleRegression.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/linear/OpenMapRealVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/KolmogorovSmirnovDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/KolmogorovSmirnovDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/BinomialDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/distribution/WeibullDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/stat/descriptive/DescriptiveStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math3/dfp/Dfp.java
+Error in getting source code for: src/main/java/org/apache/commons/math/distribution/KolmogorovSmirnovDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/FastMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/ArithmeticUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/direct/BOBYQAOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/direct/BOBYQAOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/MultivariateSummaryStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/DfpMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/Dfp.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/nonstiff/AdamsBashforthIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/LegendreGaussIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/direct/BOBYQAOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/FastMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/LaguerreSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/DfpField.java
+Error in getting source code for: src/main/java/org/apache/commons/math/geometry/partitioning/AbstractRegion.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/summary/Product.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/moment/Kurtosis.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/DfpMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/StatUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/AggregateSummaryStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/DescriptiveStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/DescriptiveStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/moment/Skewness.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/moment/SemiVariance.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/inference/TTestImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/MultivariateSummaryStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/StatisticalSummary.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/StatisticalSummary.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/StatisticalSummary.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/StatisticalSummary.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/ArithmeticUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/SparseFieldMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math/distribution/KolmogorovSmirnovDistributionImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/distribution/KolmogorovSmirnovDistributionImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/ContinuousOutputModel.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/regression/MillerUpdatingRegression.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/RealMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/AbstractFieldMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/ArrayFieldVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/fraction/Fraction.java
+Error in getting source code for: src/main/java/org/apache/commons/math/fraction/Fraction.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/ArrayFieldVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/geometry/euclidean/twod/Vector2D.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegratorImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegratorImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/BracketedUnivariateRealSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/BracketingNthOrderBrentSolverDFP.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/BracketingNthOrderBrentSolverDFP.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/univariate/MultiStartUnivariateRealOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/distribution/KolmogorovSmirnovDistributionImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/MullerSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/direct/BaseAbstractVectorialOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/direct/BaseAbstractVectorialOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/general/LevenbergMarquardtOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/OpenMapRealVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/random/RandomDataImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/FieldMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/BaseUnivariateRealSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/BaseUnivariateRealSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/BaseMultiStartMultivariateVectorialOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/univariate/BracketFinder.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/univariate/BracketFinder.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/BracketedUnivariateRealSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/univariate/AbstractUnivariateRealOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/univariate/AbstractUnivariateRealOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/univariate/AbstractUnivariateRealOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/BracketingNthOrderBrentSolverDFP.java
+Error in getting source code for: src/main/java/org/apache/commons/math/complex/Complex.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/MullerSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/integration/UnivariateRealIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/geometry/euclidean/threed/Plane.java
+Error in getting source code for: src/main/java/org/apache/commons/math/geometry/euclidean/twod/Vector2D.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/regression/SimpleRegression.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/LaguerreSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/AbstractStorelessUnivariateStatistic.java
+Error in getting source code for: src/main/java/org/apache/commons/math/dfp/DfpDec.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/MatrixUtils.java
+��███████▏ | 688/836 [00:30<00:07, 19.14it/s]Processing JSON Bugs:  83%|████████▎ | 691/836 [00:30<00:07, 20.61it/s]Processing JSON Bugs:  83%|████████▎ | 694/836 [00:30<00:10, 13.62it/s]Processing JSON Bugs:  83%|████████▎ | 698/836 [00:30<00:07, 17.35it/s]Processing JSON Bugs:  84%|████████▍ | 702/836 [00:31<00:06, 19.29it/s]Processing JSON Bugs:  84%|████████▍ | 705/836 [00:31<00:07, 18.08it/s]Processing JSON Bugs:  85%|████████▍ | 709/836 [00:31<00:06, 18.77it/s]Processing JSON Bugs:  85%|████████▌ | 712/836 [00:31<00:08, 14.74it/s]Processing JSON Bugs:  85%|████████▌ | 714/836 [00:32<00:09, 12.99it/s]Processing JSON Bugs:  86%|████████▌ | 716/836 [00:32<00:09, 12.21it/s]Processing JSON Bugs:  86%|████████▌ | 718/836 [00:32<00:10, 11.12it/s]Processing JSON Bugs:  86%|████████▌ | 720/8Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/FirstOrderConverter.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/MathUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/RealMatrixImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/general/NonLinearConjugateGradientOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/ArrayFieldVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/geometry/Vector3D.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/SummaryStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/FastMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/FastMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/util/FastMath.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/general/AbstractLeastSquaresOptimizer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/UnivariateRealSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/inference/TTest.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/descriptive/SummaryStatistics.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/nonstiff/GraggBulirschStoerIntegrator.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/LaguerreSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/SecantSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/MullerSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/ode/events/EventState.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/RealMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/RealVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/AbstractRealMatrix.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/RealVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/stat/clustering/KMeansPlusPlusClusterer.java
+Error in getting source code for: src/main/java/org/apache/commons/math/linear/OpenMapRealVector.java
+Error in getting source code for: src/main/java/org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/linear/SimplexSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/linear/SimplexSolver.java
+Error in getting source code for: src/main/java/org/apache/commons/math/random/RandomDataImpl.java
+Error in getting source code for: src/main/java/org/apache/commons/math/distribution/AbstractContinuousDistribution.java
+Error in getting source code for: src/main/java/org/apache/commons/math/optimization/direct/DirectSearchOptimizer.java
+Error in getting source code for: src/java/org/apache/commons/math/distribution/TDistributionImpl.java
+Error in getting source code for: src/java/org/apache/commons/math/analysis/solvers/MullerSolver.java
+Error in getting source code for: src/java/org/apache/commons/math/ode/nonstiff/GraggBulirschStoerIntegrator.java
+Error in getting source code for: src/java/org/apache/commons/math/estimation/GaussNewtonEstimator.java
+Error in getting source code for: src/java/org/apache/commons/math/linear/QRDecompositionImpl.java
+Error in getting source code for: src/java/org/apache/commons/math/fraction/BigFraction.java
+Error in getting source code for: src/java/org/apache/commons/math/transform/FastFourierTransformer.java
+Error in getting source code for: src/java/org/apache/commons/math/stat/descriptive/moment/Skewness.java
+Error in getting source code for: src/java/org/apache/commons/math/util/MathUtils.java
+Error in getting source code for: src/java/org/apache/commons/math/fraction/Fraction.java
+Error in getting source code for: src/java/org/apache/commons/math/linear/BigMatrixImpl.java
+Error in getting source code for: src/java/org/apache/commons/math/transform/FastSineTransformer.java
+Error in getting source code for: src/java/org/apache/commons/math/analysis/MullerSolver.java
+Error in getting source code for: src/java/org/apache/commons/math/analysis/MullerSolver.java
+Error in getting source code for: src/java/org/apache/commons/math/analysis/UnivariateRealSolver.java
+Error in getting source code for: src/java/org/apache/commons/math/linear/RealMatrix.java
+36 [00:32<00:10, 11.28it/s]Processing JSON Bugs:  86%|████████▋ | 722/836 [00:32<00:09, 12.52it/s]Processing JSON Bugs:  87%|████████▋ | 726/836 [00:32<00:06, 16.90it/s]Processing JSON Bugs:  87%|████████▋ | 729/836 [00:33<00:05, 18.66it/s]Processing JSON Bugs:  88%|████████▊ | 732/836 [00:33<00:05, 19.67it/s]Processing JSON Bugs:  88%|████████▊ | 737/836 [00:33<00:04, 23.97it/s]Processing JSON Bugs:  89%|████████▊ | 740/836 [00:33<00:05, 18.32it/s]Processing JSON Bugs:  89%|████████▉ | 743/836 [00:33<00:04, 18.82it/s]Processing JSON Bugs:  90%|████████▉ | 749/836 [00:33<00:03, 25.60it/s]Processing JSON Bugs:  90%|████████▉ | 752/836 [00:33<00:03, 25.11it/s]Processing JSON Bugs:  91%|█████████ | 758/836 [00:34<00:02, 32.59it/s]Processing JSON Bugs:  91%|█████████ | 762/836 [00:34<00:02, 33.89it/s]ProcesError in getting source code for: src/java/org/apache/commons/math/complex/ComplexFormat.java
+Error in getting source code for: src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java
+Error in getting source code for: src/org/mockito/Matchers.java
+Error in getting source code for: src/org/mockito/exceptions/Reporter.java
+Error in getting source code for: src/org/mockito/exceptions/Reporter.java
+Error in getting source code for: src/org/mockito/mock/MockCreationSettings.java
+Error in getting source code for: src/org/mockito/mock/MockCreationSettings.java
+Error in getting source code for: src/org/mockito/internal/creation/DelegatingMethod.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/GJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/tz/ZoneInfoCompiler.java
+Error in getting source code for: src/main/java/org/joda/time/tz/ZoneInfoCompiler.java
+Error in getting source code for: src/main/java/org/joda/time/Chronology.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/AssembledChronology.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/Period.java
+Error in getting source code for: src/main/java/org/joda/time/Period.java
+Error in getting source code for: src/main/java/org/joda/time/Period.java
+Error in getting source code for: src/main/java/org/joda/time/Period.java
+Error in getting source code for: src/main/java/org/joda/time/YearMonthDay.java
+Error in getting source code for: src/main/java/org/joda/time/YearMonthDay.java
+Error in getting source code for: src/main/java/org/joda/time/DateMidnight.java
+Error in getting source code for: src/main/java/org/joda/time/DateMidnight.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicGJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicGJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/base/BasePeriod.java
+Error in getting source code for: src/main/java/org/joda/time/base/BasePeriod.java
+Error in getting source code for: src/main/java/org/joda/time/base/BaseSingleFieldPeriod.java
+Error in getting source code for: src/main/java/org/joda/time/base/BaseSingleFieldPeriod.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/CopticChronology.java
+Error in getting source code for: src/main/java/org/joda/time/Days.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/ISOChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/AssembledChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicDayOfYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/field/BaseDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/MutablePeriod.java
+Error in getting source code for: src/main/java/org/joda/time/MutablePeriod.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicGJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/TimeOfDay.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/EthiopicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/Seconds.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/field/BaseDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/field/BaseDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/DateMidnight.java
+Error in getting source code for: src/main/java/org/joda/time/Period.java
+Error in getting source code for: src/main/java/org/joda/time/format/PeriodFormatterBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/format/DateTimeFormatter.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/GJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/JulianChronology.java
+Error in getting source code for: src/main/java/org/joda/time/DateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/format/ISODateTimeFormat.java
+Error in getting source code for: src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDateTime.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDateTime.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDateTime.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDateTime.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDateTime.java
+Error in getting source code for: src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicGJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/LimitChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/LimitChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/GregorianChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/GregorianChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/LocalTime.java
+Error in getting source code for: src/main/java/org/joda/time/Interval.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/BasicChronology.java
+Error in getting source code for: src/main/java/org/joda/time/base/BasePartial.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/LimitChronology.java
+Error in getting source code for: src/main/java/org/joda/time/MutablePeriod.java
+Error in getting source code for: src/main/java/org/joda/time/Days.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/GJChronology.java
+Error in getting source code for: src/main/java/org/joda/time/Duration.java
+Error in getting source code for: src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/tz/ZoneInfoCompiler.java
+Error in getting source code for: src/main/java/org/joda/time/chrono/ZonedChronology.java
+Error in getting source code for: src/main/java/org/joda/time/TimeOfDay.java
+Error in getting source code for: src/main/java/org/joda/time/convert/StringConverter.java
+Error in getting source code for: src/main/java/org/joda/time/DateTimeZone.java
+Error in getting source code for: src/main/java/org/joda/time/DateTime.java
+Error in getting source code for: src/main/java/org/joda/time/LocalDate.java
+Error in getting source code for: src/main/java/org/joda/time/TimeOfDay.java
+Error in getting source code for: src/main/java/org/joda/time/Duration.java
+Error in getting source code for: src/main/java/org/joda/time/Hours.java
+sing JSON Bugs:  92%|█████████▏| 766/836 [00:34<00:03, 21.62it/s]Processing JSON Bugs:  92%|█████████▏| 770/836 [00:34<00:02, 24.37it/s]Processing JSON Bugs:  93%|█████████▎| 774/836 [00:34<00:02, 22.48it/s]Processing JSON Bugs:  93%|█████████▎| 779/836 [00:34<00:02, 26.83it/s]Processing JSON Bugs:  94%|█████████▍| 790/836 [00:35<00:01, 43.56it/s]Processing JSON Bugs:  96%|█████████▌| 803/836 [00:35<00:00, 62.60it/s]Processing JSON Bugs:  97%|█████████▋| 812/836 [00:35<00:00, 64.02it/s]Processing JSON Bugs:  98%|█████████▊| 820/836 [00:36<00:00, 21.32it/s]Processing JSON Bugs:  99%|█████████▉| 826/836 [00:36<00:00, 18.18it/s]Processing JSON Bugs:  99%|█████████▉| 831/836 [00:37<00:00, 13.21it/s]Processing JSON Bugs: 100%|█████████▉| 835/836 [00:38<00:00, 11.90it/s]Processing JSON Bugs: 100%|██████████| 836/836 [00:38<00:00, 21.98it/s]
+
+Results saved to: /home/m.lami/BRaIn/Output/Cache/Mistral_ZERO_sorted_cache.json
+[EnergyTracker] Stage 'c_PRF_Scoring_cache' finished in 43.5s [success]. CodeCarbon total: 0.0009668869216936363 kWh (CPU=0.00031594321724307835, GPU=0.00023240074147599997, RAM=0.0004185429629745583), CO2=0.0008243870340850696 kg. NVML GPU: 0.000339 kWh.
+>>> Finished c at Thu Dec 17 06:46:26 UTC 2026
+>>> Starting d at Thu Dec 17 06:46:26 UTC 2026
+[codecarbon WARNING @ 06:46:30] Multiple instances of codecarbon are allowed to run at the same time.
+Processing JSON Bugs:   0%|          | 0/812 [00:00<?, ?it/s]Processing JSON Bugs: 100%|██████████| 812/812 [00:00<00:00, 73115.11it/s]
+GT Count: 1 GT files: 687 Performance: {'map': 0.25153473810679033, 'mrr': 0.25153473810679033, 'hit@1': 0.16302765647743814, 'hit@5': 0.3682678311499272, 'hit@10': 0.4759825327510917}
+GT Count: 3 GT files: 24 Performance: {'map': 0.4577959656084655, 'mrr': 0.5621527777777778, 'hit@1': 0.4166666666666667, 'hit@5': 0.75, 'hit@10': 0.8333333333333334}
+GT Count: 4 GT files: 19 Performance: {'map': 0.31599832915622394, 'mrr': 0.3679824561403509, 'hit@1': 0.21052631578947367, 'hit@5': 0.5263157894736842, 'hit@10': 0.7368421052631579}
+GT Count: 2 GT files: 82 Performance: {'map': 0.28984223770809137, 'mrr': 0.287616144018583, 'hit@1': 0.1951219512195122, 'hit@5': 0.3780487804878049, 'hit@10': 0.5365853658536586}
+
+================================================================================
+LOCALIZATION SUMMARY
+================================================================================
+Total bugs analyzed: 812
+Successfully localized (GT in top-10): 547 (67.4%)
+Not localized (GT not in top-10): 265 (32.6%)
+
+Results saved to:
+  - Localized bugs: /home/m.lami/BRaIn/Output/Performance_Analysis/localized_bugs.json
+  - Non-localized bugs: /home/m.lami/BRaIn/Output/Performance_Analysis/non_localized_bugs.json
+
+================================================================================
+SAMPLE OF NON-LOCALIZED BUGS (first 10):
+================================================================================
+
+1. Bug ID: Chart-2
+   Project: Chart | Version: 2b
+   Title: Bugs in DatasetUtilities.iterateRangeBounds() methods
+   Fixed files: ['source/org/jfree/data/general/DatasetUtilities.java']
+   Top result: source/org/jfree/chart/block/GridArrangement.java
+
+2. Bug ID: Cli-3
+   Project: Cli | Version: 3b
+   Title: PosixParser interupts "-target opt" as "-t arget opt"
+   Fixed files: ['src/java/org/apache/commons/cli/TypeHandler.java']
+   Top result: src/java/org/apache/commons/cli/PosixParser.java
+
+3. Bug ID: Cli-5
+   Project: Cli | Version: 5b
+   Title: NullPointerException in Util.stripLeadingHyphens when passed a null argument
+   Fixed files: ['src/java/org/apache/commons/cli/Util.java']
+   Top result: src/java/org/apache/commons/cli/Options.java
+
+4. Bug ID: Cli-7
+   Project: Cli | Version: 7b
+   Title: Tests fail under 1.6 + error at end that may or may not be related
+   Fixed files: ['src/java/org/apache/commons/cli2/builder/PatternBuilder.java']
+   Top result: src/java/org/apache/commons/cli2/validation/FileValidator.java
+
+5. Bug ID: Closure-1
+   Project: Closure | Version: 1b
+   Title: function arguments should not be optimized away
+   Fixed files: ['src/com/google/javascript/jscomp/RemoveUnusedVars.java']
+   Top result: src/com/google/javascript/jscomp/PeepholeSubstituteAlternateSyntax.java
+
+6. Bug ID: Closure-4
+   Project: Closure | Version: 4b
+   Title: Converting from an interface type to a constructor which @implements itself causes stack overflow.
+   Fixed files: ['src/com/google/javascript/rhino/jstype/NamedType.java']
+   Top result: src/com/google/javascript/jscomp/TypedScopeCreator.java
+
+7. Bug ID: Closure-6
+   Project: Closure | Version: 6b
+   Title: better 'this' type checking
+   Fixed files: ['src/com/google/javascript/jscomp/TypeValidator.java']
+   Top result: src/com/google/javascript/jscomp/TypeInference.java
+
+8. Bug ID: Closure-7
+   Project: Closure | Version: 7b
+   Title: Bad type inference with goog.isFunction and friends
+   Fixed files: ['src/com/google/javascript/jscomp/type/ChainableReverseAbstractInterpreter.java']
+   Top result: src/com/google/javascript/jscomp/TypeInference.java
+
+9. Bug ID: Closure-8
+   Project: Closure | Version: 8b
+   Title: Obfuscated code triggers TypeError in Firefox
+   Fixed files: ['src/com/google/javascript/jscomp/CollapseVariableDeclarations.java']
+   Top result: src/com/google/javascript/jscomp/RenameProperties.java
+
+10. Bug ID: Closure-9
+   Project: Closure | Version: 9b
+   Title: Compiler fails to find amd module in a subdirectory
+   Fixed files: ['src/com/google/javascript/jscomp/ProcessCommonJSModules.java']
+   Top result: src/com/google/javascript/jscomp/Compiler.java
+
+================================================================================
+OVERALL PERFORMANCE (All Bugs)
+================================================================================
+Total bug reports analyzed: 812
+Bugs with GT found in top-10: 547 (67.4%)
+
+Metrics:
+  MAP:     0.2630
+  MRR:     0.2671
+  HIT@1:   0.1749
+  HIT@5:   0.3842
+  HIT@10:  0.4988
+================================================================================
+
+================================================================================
+CSV EXPORT
+================================================================================
+Added 812 BRaIn entries to: /home/m.lami/BRaIn/tool_comparison_summary.csv
+Total rows in CSV: 4962
+================================================================================
+[EnergyTracker][WARNING] Stage 'd_Ranked_Performance': CodeCarbon total (0.000049 kWh) < NVML GPU (0.000173 kWh). Check GPU ID alignment and polling interval.
+[EnergyTracker] Stage 'd_Ranked_Performance' finished in 2.5s [success]. CodeCarbon total: 4.8749337975076105e-05 kWh (CPU=7.703094623521623e-06, GPU=3.0682246768000004e-05, RAM=1.0363996583554479e-05), CO2=2.2648259932488708e-05 kg. NVML GPU: 0.000173 kWh.
+>>> Finished d at Thu Dec 17 06:46:36 UTC 2026
+All stages done at Thu Dec 17 06:46:36 UTC 2026
+>>> Stopping Elasticsearch

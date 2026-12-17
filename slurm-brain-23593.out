@@ -1,0 +1,124 @@
+Job 23593 on gpu4, started Mon Dec 14 11:44:13 UTC 2026
+>>> Skipping a (already finished)
+>>> Starting b at Mon Dec 14 11:44:13 UTC 2026
+[codecarbon WARNING @ 11:44:26] Multiple instances of codecarbon are allowed to run at the same time.
+Using HuggingFace model: src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ
+Skipping local config validation (using HuggingFace model)
+Loading model from: src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ
+Using HuggingFace model - files will be downloaded automatically if needed
+Strategy 1: Trying gptq_marlin quantization (most compatible with vLLM)...
+gptq_marlin failed: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+
+Strategy 2: Trying explicit 'gptq' quantization...
+Explicit GPTQ failed: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+
+Strategy 3: Trying auto-detection...
+Auto-detection failed: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+Trying with explicit float16 dtype...
+Explicit float16 failed: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+
+================================================================================
+All GPTQ loading strategies failed. Error summary:
+================================================================================
+gptq_marlin: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+explicit_gptq: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+auto-detect: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+torch_float16: HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ'. Use `repo_type` argument if needed.
+
+================================================================================
+Attempting to load base (non-quantized) model as fallback...
+(This will use more memory but should work reliably)
+================================================================================
+Loading base model: mistralai/Mistral-7B-Instruct-v0.2 (no quantization)...
+Base model also failed: OSError: mistralai/Mistral-7B-Instruct-v0.2 is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having
+[EnergyTracker][WARNING] Stage 'b_Generate_Feedback': CodeCarbon total (0.000037 kWh) < NVML GPU (0.000139 kWh). Check GPU ID alignment and polling interval.
+[EnergyTracker] Stage 'b_Generate_Feedback' finished in 2.0s [error]. CodeCarbon total: 3.7160732209780346e-05 kWh (CPU=5.89726084774289e-06, GPU=2.3310574204000003e-05, RAM=7.952897158037457e-06), CO2=1.7264355934413012e-05 kg. NVML GPU: 0.000139 kWh.
+Traceback (most recent call last):
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 403, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2/resolve/main/preprocessor_config.json
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 403, in cached_file
+    resolved_file = hf_hub_download(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1014, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1121, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1662, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1550, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1467, in get_hf_file_metadata
+    r = _request_wrapper(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 307, in _request_wrapper
+    hf_raise_for_status(response)
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 453, in hf_raise_for_status
+    raise _format(RepositoryNotFoundError, message, response) from e
+huggingface_hub.errors.RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b1fd69c-7ee2a73002fa77612f47962f;fc027cbc-dfe2-4ceb-9336-9c6d28244611)
+
+Repository Not Found for url: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2/resolve/main/preprocessor_config.json.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+OAuth token has expired: "exp" claim timestamp check failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/m.lami/BRaIn/src/BRaIn/b_Generate_Feedback.py", line 332, in main
+    llm = LLM(model=base_model_id, dtype="half",
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 177, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/engine/llm_engine.py", line 570, in from_engine_args
+    engine_config = engine_args.create_engine_config()
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/engine/arg_utils.py", line 903, in create_engine_config
+    model_config = self.create_model_config()
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/engine/arg_utils.py", line 839, in create_model_config
+    return ModelConfig(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/config.py", line 166, in __init__
+    self.hf_image_processor_config = get_hf_image_processor_config(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/transformers_utils/config.py", line 307, in get_hf_image_processor_config
+    return get_image_processor_config(model, revision=revision, **kwargs)
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/transformers/models/auto/image_processing_auto.py", line 278, in get_image_processor_config
+    resolved_config_file = get_file_from_repo(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 557, in get_file_from_repo
+    return cached_file(
+  File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/transformers/utils/hub.py", line 426, in cached_file
+    raise EnvironmentError(
+OSError: mistralai/Mistral-7B-Instruct-v0.2 is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `huggingface-cli login` or by passing `token=<your_token>`
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/m.lami/BRaIn/src/BRaIn/b_Generate_Feedback.py", line 448, in <module>
+    main()
+  File "/home/m.lami/BRaIn/src/BRaIn/b_Generate_Feedback.py", line 339, in main
+    raise RuntimeError(
+RuntimeError: Failed to load model with all strategies (including base model).
+
+The 'head_size is None' error indicates vLLM cannot determine the attention head size
+from the GPTQ model config. This is a known vLLM/GPTQ compatibility issue with vLLM 0.6.3+.
+
+SOLUTIONS (try in order):
+1. Try a different vLLM version (most likely to fix this):
+   pip install vllm==0.5.5 --force-reinstall --no-cache-dir
+   OR
+   pip install vllm==0.6.0 --force-reinstall --no-cache-dir
+2. Check vLLM GitHub issues for GPTQ head_size fixes:
+   https://github.com/vllm-project/vllm/issues
+3. Try AWQ quantization instead of GPTQ:
+   MODEL_PATH = 'TheBloke/Mistral-7B-Instruct-v0.2-AWQ'
+   quantization='awq'
+srun: error: gpu4: task 0: Exited with exit code 1

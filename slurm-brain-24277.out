@@ -1,0 +1,139 @@
+Job 24277 on gpu4, started Tue Dec 15 13:44:28 UTC 2026
+>>> Skipping a (already finished)
+>>> Starting b at Tue Dec 15 13:44:28 UTC 2026
+[codecarbon WARNING @ 13:45:18] Multiple instances of codecarbon are allowed to run at the same time.
+Config file found. Model type: mistral
+Model config validated: hidden_size=4096, num_attention_heads=32, head_dim=128
+Quantization config found: {'bits': 4, 'group_size': 128, 'damp_percent': 0.1, 'desc_act': True, 'sym': True, 'true_sequential': True, 'model_name_or_path': None, 'model_file_base_name': 'model', 'quant_method': 'gptq'}
+Loading model from: /home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ
+Found 0 potential model weight files in directory
+WARNING: No model weight files found! Model may be incomplete.
+Strategy 1: Trying gptq_marlin quantization (most compatible with vLLM)...
+WARNING 12-15 13:45:19 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:24 gptq_marlin.py:107] The model is convertible to gptq_marlin during runtime. Using gptq_marlin kernel.
+INFO 12-15 13:45:24 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', speculative_config=None, tokenizer='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=gptq_marlin, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 12-15 13:45:25 model_runner.py:1056] Starting to load model /home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ...
+INFO 12-15 13:45:25 gptq_marlin.py:198] Using MarlinLinearKernel for GPTQMarlinLinearMethod
+gptq_marlin failed: RuntimeError: Cannot find any model weights with `/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ`
+
+Strategy 2: Trying explicit 'gptq' quantization...
+WARNING 12-15 13:45:25 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:25 gptq_marlin.py:111] Detected that the model can run with gptq_marlin, however you specified quantization=gptq explicitly, so forcing gptq. Use quantization=gptq_marlin for faster inference
+WARNING 12-15 13:45:25 config.py:321] gptq quantization is not fully optimized yet. The speed can be slower than non-quantized models.
+INFO 12-15 13:45:25 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', speculative_config=None, tokenizer='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=gptq, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 12-15 13:45:26 model_runner.py:1056] Starting to load model /home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ...
+Explicit GPTQ failed: RuntimeError: Cannot find any model weights with `/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ`
+
+Strategy 3: Trying auto-detection...
+WARNING 12-15 13:45:26 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:26 gptq_marlin.py:107] The model is convertible to gptq_marlin during runtime. Using gptq_marlin kernel.
+INFO 12-15 13:45:26 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', speculative_config=None, tokenizer='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=gptq_marlin, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 12-15 13:45:26 model_runner.py:1056] Starting to load model /home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ...
+Auto-detection failed: RuntimeError: Cannot find any model weights with `/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ`
+
+Strategy 4: Trying HuggingFace model directly...
+Loading from HuggingFace: TheBloke/Mistral-7B-Instruct-v0.2-GPTQ (gptq_marlin)...
+WARNING 12-15 13:45:26 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:26 gptq_marlin.py:107] The model is convertible to gptq_marlin during runtime. Using gptq_marlin kernel.
+INFO 12-15 13:45:26 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='TheBloke/Mistral-7B-Instruct-v0.2-GPTQ', speculative_config=None, tokenizer='TheBloke/Mistral-7B-Instruct-v0.2-GPTQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=gptq_marlin, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=TheBloke/Mistral-7B-Instruct-v0.2-GPTQ, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 12-15 13:45:27 model_runner.py:1056] Starting to load model TheBloke/Mistral-7B-Instruct-v0.2-GPTQ...
+INFO 12-15 13:45:27 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+HuggingFace gptq_marlin failed: RuntimeError: Cannot find any model weights with `TheBloke/Mistral-7B-Instruct-v0.2-GPTQ`
+Trying HuggingFace with explicit GPTQ...
+WARNING 12-15 13:45:27 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:27 gptq_marlin.py:111] Detected that the model can run with gptq_marlin, however you specified quantization=gptq explicitly, so forcing gptq. Use quantization=gptq_marlin for faster inference
+WARNING 12-15 13:45:27 config.py:321] gptq quantization is not fully optimized yet. The speed can be slower than non-quantized models.
+INFO 12-15 13:45:27 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='TheBloke/Mistral-7B-Instruct-v0.2-GPTQ', speculative_config=None, tokenizer='TheBloke/Mistral-7B-Instruct-v0.2-GPTQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=gptq, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=TheBloke/Mistral-7B-Instruct-v0.2-GPTQ, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 12-15 13:45:27 model_runner.py:1056] Starting to load model TheBloke/Mistral-7B-Instruct-v0.2-GPTQ...
+INFO 12-15 13:45:27 weight_utils.py:243] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+HuggingFace GPTQ failed: RuntimeError: Cannot find any model weights with `TheBloke/Mistral-7B-Instruct-v0.2-GPTQ`
+Trying with explicit float16 dtype...
+WARNING 12-15 13:45:27 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:27 gptq_marlin.py:111] Detected that the model can run with gptq_marlin, however you specified quantization=gptq explicitly, so forcing gptq. Use quantization=gptq_marlin for faster inference
+WARNING 12-15 13:45:27 config.py:321] gptq quantization is not fully optimized yet. The speed can be slower than non-quantized models.
+INFO 12-15 13:45:27 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', speculative_config=None, tokenizer='/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=gptq, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+INFO 12-15 13:45:28 model_runner.py:1056] Starting to load model /home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ...
+Explicit float16 failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 250.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 46.62 MiB is free. Including non-PyTorch memory, th
+
+================================================================================
+All GPTQ loading strategies failed. Error summary:
+================================================================================
+gptq_marlin: RuntimeError: Cannot find any model weights with `/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ`
+explicit_gptq: RuntimeError: Cannot find any model weights with `/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ`
+auto-detect: RuntimeError: Cannot find any model weights with `/home/m.lami/BRaIn/src/BRaIn/Mistral-7B-Instruct-v0.2-GPTQ`
+huggingface_gptq_marlin: RuntimeError: Cannot find any model weights with `TheBloke/Mistral-7B-Instruct-v0.2-GPTQ`
+huggingface_gptq: RuntimeError: Cannot find any model weights with `TheBloke/Mistral-7B-Instruct-v0.2-GPTQ`
+torch_float16: OutOfMemoryError: CUDA out of memory. Tried to allocate 250.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 46.62 MiB is free. Including non-PyTorch memory, this process has 23.46 GiB memory in use. Of the all
+
+================================================================================
+Attempting to load base (non-quantized) model as fallback...
+(This will use more memory but should work reliably)
+================================================================================
+Loading base model: mistralai/Mistral-7B-Instruct-v0.2 (no quantization)...
+WARNING 12-15 13:45:28 config.py:1668] Casting torch.bfloat16 to torch.float16.
+INFO 12-15 13:45:28 llm_engine.py:237] Initializing an LLM engine (v0.6.3.post1) with config: model='mistralai/Mistral-7B-Instruct-v0.2', speculative_config=None, tokenizer='mistralai/Mistral-7B-Instruct-v0.2', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, rope_scaling=None, rope_theta=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='outlines'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=mistralai/Mistral-7B-Instruct-v0.2, num_scheduler_steps=1, chunked_prefill_enabled=False multi_step_stream_outputs=True, enable_prefix_caching=False, use_async_output_proc=True, use_cached_outputs=False, mm_processor_kwargs=None)
+/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/transformers_utils/tokenizer_group/tokenizer_group.py:23: FutureWarning: It is strongly recommended to run mistral models with `--tokenizer_mode "mistral"` to ensure correct encoding and decoding.
+  self.tokenizer = get_tokenizer(self.tokenizer_id, **tokenizer_config)
+INFO 12-15 13:45:28 model_runner.py:1056] Starting to load model mistralai/Mistral-7B-Instruct-v0.2...
+Base model also failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 250.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 46.62 MiB is free. Including non-PyTorch memory, this process has 23.46 GiB memory in use. Of the all
+[EnergyTracker] Stage 'b_Generate_Feedback' finished in 10.6s [error]. CodeCarbon total: 0.0004453829554759072 kWh (CPU=6.900492126399939e-05, GPU=0.00028313439317399997, RAM=9.324364103790786e-05), CO2=0.0006034631253269938 kg. NVML GPU: 0.000397 kWh.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/m.lami/BRaIn/src/BRaIn/b_Generate_Feedback.py", line 335, in main
+[rank0]:     llm = LLM(model=base_model_id, dtype="half",
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 177, in __init__
+[rank0]:     self.llm_engine = LLMEngine.from_engine_args(
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/engine/llm_engine.py", line 573, in from_engine_args
+[rank0]:     engine = cls(
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/engine/llm_engine.py", line 334, in __init__
+[rank0]:     self.model_executor = executor_class(
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 47, in __init__
+[rank0]:     self._init_executor()
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/executor/gpu_executor.py", line 40, in _init_executor
+[rank0]:     self.driver_worker.load_model()
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/worker/worker.py", line 183, in load_model
+[rank0]:     self.model_runner.load_model()
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/worker/model_runner.py", line 1058, in load_model
+[rank0]:     self.model = get_model(model_config=self.model_config,
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/model_loader/__init__.py", line 19, in get_model
+[rank0]:     return loader.load_model(model_config=model_config,
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/model_loader/loader.py", line 398, in load_model
+[rank0]:     model = _initialize_model(model_config, self.load_config,
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/model_loader/loader.py", line 175, in _initialize_model
+[rank0]:     return build_model(
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/model_loader/loader.py", line 160, in build_model
+[rank0]:     return model_class(config=hf_config,
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/models/llama.py", line 515, in __init__
+[rank0]:     self.model = LlamaModel(config,
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/models/llama.py", line 297, in __init__
+[rank0]:     self.embed_tokens = VocabParallelEmbedding(
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/layers/vocab_parallel_embedding.py", line 260, in __init__
+[rank0]:     self.linear_method.create_weights(self,
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/vllm/model_executor/layers/vocab_parallel_embedding.py", line 28, in create_weights
+[rank0]:     weight = Parameter(torch.empty(sum(output_partition_sizes),
+[rank0]:   File "/home/m.lami/BRaIn/venv/lib/python3.10/site-packages/torch/utils/_device.py", line 79, in __torch_function__
+[rank0]:     return func(*args, **kwargs)
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 250.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 46.62 MiB is free. Including non-PyTorch memory, this process has 23.46 GiB memory in use. Of the allocated memory 23.02 GiB is allocated by PyTorch, and 1.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/m.lami/BRaIn/src/BRaIn/b_Generate_Feedback.py", line 451, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/m.lami/BRaIn/src/BRaIn/b_Generate_Feedback.py", line 342, in main
+[rank0]:     raise RuntimeError(
+[rank0]: RuntimeError: Failed to load model with all strategies (including base model).
+
+[rank0]: The 'head_size is None' error indicates vLLM cannot determine the attention head size
+[rank0]: from the GPTQ model config. This is a known vLLM/GPTQ compatibility issue with vLLM 0.6.3+.
+
+[rank0]: SOLUTIONS (try in order):
+[rank0]: 1. Try a different vLLM version (most likely to fix this):
+[rank0]:    pip install vllm==0.5.5 --force-reinstall --no-cache-dir
+[rank0]:    OR
+[rank0]:    pip install vllm==0.6.0 --force-reinstall --no-cache-dir
+[rank0]: 2. Check vLLM GitHub issues for GPTQ head_size fixes:
+[rank0]:    https://github.com/vllm-project/vllm/issues
+[rank0]: 3. Try AWQ quantization instead of GPTQ:
+[rank0]:    MODEL_PATH = 'TheBloke/Mistral-7B-Instruct-v0.2-AWQ'
+[rank0]:    quantization='awq'
+srun: error: gpu4: task 0: Exited with exit code 1
