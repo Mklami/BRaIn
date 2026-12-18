@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=brain
-#SBATCH --partition=GPU_nvrtx4090
-#SBATCH --nodelist=gpu4
+#SBATCH --partition=GPU_nvrtx6000pro
+#SBATCH --nodelist=gpu5
 #SBATCH --exclusive
 #SBATCH --time=12:00:00
 #SBATCH --output=slurm-%x-%j.out
@@ -14,7 +14,14 @@
 set -euo pipefail
 
 cd "$SLURM_SUBMIT_DIR"          # the BRaIn folder you ran sbatch from
-source venv/bin/activate
+
+# gpu5 has Blackwell GPUs (sm_120), which need a newer PyTorch/vLLM than the
+# original venv has, so it uses its own environment. Every other node uses venv/.
+case "$(hostname -s)" in
+    gpu5) source "$HOME/venv_gpu5/bin/activate" ;;
+    *)    source venv/bin/activate ;;
+esac
+echo "Using Python env: $VIRTUAL_ENV"
 export PYTHONUNBUFFERED=1       # print progress to the log right away
 export HF_HUB_OFFLINE=1         # use only models already on disk; never contact
 export TRANSFORMERS_OFFLINE=1   # Hugging Face during the (energy-measured) run
@@ -24,7 +31,7 @@ mkdir -p "$STATE_DIR"
 
 ES_HOME="$HOME/elasticsearch-8.8.2"
 ES_PID_FILE="$HOME/es.pid"
-ES_URL="http://gpu4:9200"
+ES_URL="http://gpu5:9200"
 
 echo "Job $SLURM_JOB_ID on $(hostname), started $(date)"
 
@@ -70,9 +77,9 @@ run_stage () {
     echo ">>> Finished $name at $(date)"
 }
 
-run_stage a src/BRaIn/a_Cache_initial_search_files.py es
+#run_stage a src/BRaIn/a_Cache_initial_search_files.py es
 run_stage b src/BRaIn/b_Generate_Feedback.py
-run_stage c src/BRaIn/c_PRF_Scoring_cache.py es
-run_stage d src/BRaIn/d_Ranked_Performance.py
+#run_stage c src/BRaIn/c_PRF_Scoring_cache.py es
+#run_stage d src/BRaIn/d_Ranked_Performance.py
 
 echo "All stages done at $(date)"

@@ -128,6 +128,9 @@ Analyze the following bug report and code segment for relevance:"""
             template = tokenizer.apply_chat_template(chat, tokenize=False)
             prompts.append(template)
 
+        if not prompts:  # file with no parsed methods; newer vLLM rejects an empty list
+            continue
+
         outputs = llm.generate(prompts)
 
         # zip through outputs and methods
@@ -249,7 +252,7 @@ def main():
     
     print("Strategy 1: Trying gptq_marlin quantization (most compatible with vLLM)...")
     try:
-        llm = LLM(model=MODEL_PATH, quantization="gptq_marlin", dtype="half",
+        llm = LLM(seed=0, model=MODEL_PATH, quantization="gptq_marlin", dtype="half",
                   max_model_len=MAX_MODEL_LEN, trust_remote_code=True, gpu_memory_utilization=0.9)
         print("Model loaded successfully with gptq_marlin!")
     except Exception as e1:
@@ -260,7 +263,7 @@ def main():
         if llm is None:
             print("\nStrategy 2: Trying explicit 'gptq' quantization...")
             try:
-                llm = LLM(model=MODEL_PATH, quantization="gptq", dtype="half",
+                llm = LLM(seed=0, model=MODEL_PATH, quantization="gptq", dtype="half",
                           max_model_len=MAX_MODEL_LEN, trust_remote_code=True, gpu_memory_utilization=0.9)
                 print("Model loaded successfully with explicit GPTQ!")
             except Exception as e2:
@@ -271,7 +274,7 @@ def main():
                 if llm is None:
                     print("\nStrategy 3: Trying auto-detection...")
                     try:
-                        llm = LLM(model=MODEL_PATH, dtype="half",
+                        llm = LLM(seed=0, model=MODEL_PATH, dtype="half",
                                   max_model_len=MAX_MODEL_LEN, trust_remote_code=True, gpu_memory_utilization=0.9)
                         print("Model loaded successfully with auto-detection!")
                     except Exception as e3:
@@ -284,7 +287,7 @@ def main():
                             hf_model_id = "TheBloke/Mistral-7B-Instruct-v0.2-GPTQ"
                             try:
                                 print(f"Loading from HuggingFace: {hf_model_id} (gptq_marlin)...")
-                                llm = LLM(model=hf_model_id, quantization="gptq_marlin", dtype="half",
+                                llm = LLM(seed=0, model=hf_model_id, quantization="gptq_marlin", dtype="half",
                                           max_model_len=MAX_MODEL_LEN, trust_remote_code=True, gpu_memory_utilization=0.9)
                                 print(f"Successfully loaded from HuggingFace: {hf_model_id}!")
                                 MODEL_PATH = hf_model_id
@@ -295,7 +298,7 @@ def main():
                                 # Try HuggingFace with explicit GPTQ
                                 try:
                                     print(f"Trying HuggingFace with explicit GPTQ...")
-                                    llm = LLM(model=hf_model_id, quantization="gptq", dtype="half",
+                                    llm = LLM(seed=0, model=hf_model_id, quantization="gptq", dtype="half",
                                               max_model_len=MAX_MODEL_LEN, trust_remote_code=True, gpu_memory_utilization=0.9)
                                     print(f"Successfully loaded from HuggingFace with GPTQ: {hf_model_id}!")
                                     MODEL_PATH = hf_model_id
@@ -308,7 +311,7 @@ def main():
                     try:
                         print("Trying with explicit float16 dtype...")
                         import torch
-                        llm = LLM(model=MODEL_PATH, quantization="gptq", dtype=torch.float16,
+                        llm = LLM(seed=0, model=MODEL_PATH, quantization="gptq", dtype=torch.float16,
                                   max_model_len=MAX_MODEL_LEN, trust_remote_code=True)
                         print("Model loaded successfully with torch.float16!")
                     except Exception as e3:
@@ -332,7 +335,7 @@ def main():
         base_model_id = "mistralai/Mistral-7B-Instruct-v0.2"
         try:
             print(f"Loading base model: {base_model_id} (no quantization)...")
-            llm = LLM(model=base_model_id, dtype="half",
+            llm = LLM(seed=0, model=base_model_id, dtype="half",
                       max_model_len=MAX_MODEL_LEN, trust_remote_code=True, gpu_memory_utilization=0.9)
             print(f"Successfully loaded base model: {base_model_id}!")
             MODEL_PATH = base_model_id
